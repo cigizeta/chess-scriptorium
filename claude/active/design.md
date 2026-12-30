@@ -1,14 +1,16 @@
 # Chess Scriptorium -- Design
 
 Status: discussed and decided with the developer (2026-12-30), but for the last
-two sections. No code yet. Next: the plan of the first step, a command that
-prints the table of contents as text.
+section. No code yet. Next: the first step, a command that prints the table of
+contents as text (first-step-plan.md).
 
 ## What it is
 
 A command-line tool that turns notes on chess positions into a book: a website, a
-PDF and an EPUB. The notes are written in Aio64, one for each position. They are
-printed as they are, word for word.
+PDF and an EPUB. There is one note for each position, written to a specification
+that this repository will have (`docs/note-format.md`). Aio64 is one program that
+writes such notes: nothing here depends on it. They are printed as they are, word
+for word.
 
 It is for anyone, with their own notes and their own games. The developer's book,
 "A Chess Zibaldone", is the first one made with it: a proof of concept of a
@@ -20,7 +22,7 @@ developer says so.
 - **`chess-scriptorium`, public:** this one, only the tool. Never a note, not even
   in finished pages; its tests use invented ones. Nothing of the developer's.
 - **The notes' repository, private:** the notes and the book's settings. Each user
-  sets one up by hand, as for Aio64, names it as they like, and has a local clone.
+  sets one up by hand, names it as they like, and has a local clone.
   The tool is told where it is, and never assumes a name. The developer's is
   `chess-notes`.
 - **The finished book,** only the pages, wherever the user publishes it. The
@@ -44,8 +46,7 @@ developer says so.
 ### The moves in the text
 
 - In square brackets, each line from the note's position, without numbers:
-  `[e4 e5; Nf3 (f4 exf4;) Nc6;]`. The rules and their tests are in Aio64,
-  `MoveLines.kt` and `MoveLinesTest.kt`.
+  `[e4 e5; Nf3 (f4 exf4;) Nc6;]`. The full rules will be in the specification.
 - A semicolon right after every Black move. `x` may be left out, and a pawn's
   capture may be only its two files (`fg`); `+` and `#` are always there; castling
   with letters or zeros; `!`, `?` and the like touch the move.
@@ -54,8 +55,8 @@ developer says so.
 - An evaluation can come last, in a line or in a variation: `+-` (with a hyphen or
   a true minus, printed as the latter) `±` `⩲` `=` `⩱` `∓` `-+` `∞`. They are the
   author's own.
-- Aio64 has checked the lines when saving, so the parser here is simpler: it reads
-  them, and stops with the file's name if it cannot.
+- The parser follows the specification, whatever program wrote the note, and stops
+  with the file's name at a line it cannot read.
 - Printed with move numbers, which nobody types, and without the semicolons:
   `1.e4 e5 2.Nf3 (2.f4 exf4) 2...Nc6`.
 
@@ -75,22 +76,23 @@ is a club player is in the developer's introduction.
   skipped.
 - If a download fails, the tool stops: never a book from an incomplete list.
 
-### The book of master games
+### The master games
 
-- Made by Aio64's `bookGen` from any PGN collection; the developer uses Lumbra's.
-  For each position, the number of games that played each move, transpositions
-  pooled, for moves played in at least 10 games.
+- Any PGN files the user prefers; the developer uses Lumbra's collection. The tool
+  counts, for each position, the games that played each move, transpositions
+  pooled. No minimum of games.
+- Each game counts up to its last position named by Lichess, no further.
 - An aid for the main paths and the order of the notes, nothing else: it never
   adds anything to the book.
 - Neither the collection nor what is made from it is ever committed.
 
 ### The openings' names
 
-- Lichess's list (`lichess-org/chess-openings`, CC0), copied here, the same commit
-  as Aio64's. Used exactly as it is: names spelled in two ways are accepted, no
+- Lichess's list (`lichess-org/chess-openings`, CC0), copied here at a pinned
+  commit. Used exactly as it is: names spelled in two ways are accepted, no
   corrections, nothing to curate.
 - A position never has two names: if two lines lead to the same one, the first
-  wins, as in Aio64. A test looks for such lines.
+  wins. A test looks for such lines.
 
 ## Which notes are published
 
@@ -198,23 +200,9 @@ Quarto, starting from Fattorini's `docs/`, its design settled there point by poi
   Windows ignores case in file names, and `N` and `n` are different pieces. The
   branch `main`, with an option for another one. The date of the latest commit is
   printed, so that an old clone is noticed.
-- The book of master games is optional: without one, the main paths come from the
-  user's games alone.
+- The master games are optional: without them, the main paths come from the user's
+  games alone.
 - Without a cover, a plain title page.
 - The book is written to a local folder; publishing it is a separate step, by hand.
-- PGN files as another source of games, later.
-
-## To settle in the plan of the first step
-
-- **Ties** between two ways into a position: proposed, the shorter path, then
-  alphabetical order.
-- **Circles:** counts can lead round without reaching the start (a piece that goes
-  and comes back). The rule must always end at the start.
-- **Which of `bookGen`'s two files to read.** The Polyglot one is read by
-  python-chess, but its counts are scaled down in the positions where one exceeds
-  65,535, so near the start two ways into a position may be compared wrongly.
-  Aio64's own (`.a64`) has the exact counts, in a simple format to be read by us.
-- **The key in that book** is Polyglot's, which counts en passant whenever a pawn
-  stands ready to capture, even if pinned; the notes' key only when the capture is
-  legal. So positions are looked up as they arise from the moves, not from a note's
-  FEN.
+- PGN files as another source of the user's own games, later.
+- Ties and circles in the main paths: the rules are in first-step-plan.md.

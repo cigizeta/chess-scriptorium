@@ -1,0 +1,118 @@
+# The first step -- Plan
+
+Status: to be approved (2026-12-30). Design: design.md.
+
+One command prints the table of contents as text, from real notes and games.
+No page is made, and the text of the notes is not read: only their names.
+
+## The command
+
+    chess-scriptorium toc <notes repository> [--masters <file.pgn>]...
+
+It downloads the user's new games, counts the master games if their files have
+changed, and prints:
+
+- on the standard output, the table of contents: chapters, sections and
+  subsections, indented, each with its notes' titles;
+- on the standard error, the date of the notes' latest commit, and the notes left
+  out because their position is in no finished game.
+
+Without `--masters`, the paths come from the user's games alone. `--branch` reads
+another branch than `main`.
+
+## What it reads
+
+- **The notes' names,** through Git (`git ls-tree`), never from the files on disk.
+  A name that is not a valid key stops the tool.
+- **The accounts,** from `book.toml` in the notes' repository, also through Git:
+
+      [accounts]
+      lichess = ["name"]
+      chesscom = ["name"]
+
+- **The user's games,** whole, kept in `data/`. Variants and other starting
+  positions are skipped. Any failed download stops the tool. A correspondence game
+  can end long after it began, so asking only for games begun since the last time
+  would miss some:
+  - Lichess: the games begun since the last download, and all the correspondence
+    ones again;
+  - Chess.com: the monthly archives, from the last month already there.
+
+  Both to be checked against the sites' documentation when this is written.
+- **The master games,** from any PGN files. Each game counts up to its last position
+  named by Lichess; one that has none counts for nothing. No minimum of games. The
+  counts are kept in `data/`, and made again only when the files or the names
+  change.
+- **The openings' names,** Lichess's five files, copied here at a pinned commit,
+  with a note of their source and license.
+
+## The rules
+
+Positions are told apart by the notes' key everywhere: pieces, side to move,
+castling, en passant only when the capture is legal. A game counts once for a
+move from a position, even if the position repeats.
+
+1. **The way into a position** is the move most games came by: the master games' if
+   they have the position, otherwise the user's.
+2. **Ties:** the way from the position nearest to the start, in number of moves;
+   then the move, alphabetically; then the key of the position it comes from.
+3. **Circles:** if going back leads round, the circle's position nearest to the
+   start (ties by key) may be reached only from positions nearer still, by the most
+   played of those moves. Repeated until there are none. It always ends: a position
+   so repaired is never again the nearest of a circle.
+4. **Names, headings, order and titles:** as in design.md.
+
+## The code
+
+Python, with a `src/` layout, type hints checked by mypy in strict mode, tests by
+pytest. The only dependency of the tool itself is python-chess, its version and its
+license checked and pinned at the start; downloads use the standard library.
+
+- `keys.py`: a position's key, from a board and from a note's name.
+- `openings.py`: the names by position, and each heading's ECO code.
+- `notes.py`: the notes' names and the settings, through Git.
+- `download.py`: the user's games.
+- `counts.py`: how many games played each move, from PGN, and the file that keeps
+  the master games' ones.
+- `paths.py`: the main paths, as a tree.
+- `contents.py`: headings, order and titles.
+- `cli.py`: the command.
+
+## The tests
+
+With invented games and notes only, and no network:
+
+- keys: castling, en passant legal, pinned and absent; names that differ only in
+  capitals; invalid ones;
+- names: all twenty first moves have one, so that every note but the starting
+  position has a chapter; the lines leading to the same position are looked for,
+  and the first wins;
+- counts: a repeated position, a game cut at its last name, a name reached by
+  transposition, variants skipped;
+- paths: masters before the user's, a position only the user has, ties, a circle;
+- contents: a note above the next headings, ECO order, depth-first order at a
+  branch, equal titles made longer until they differ;
+- downloads: made from saved, invented answers; a failure stops everything.
+
+## The steps
+
+1. The project: `pyproject.toml`, the names' files, `keys.py`, `openings.py`.
+2. `counts.py`, `paths.py`, `contents.py`.
+3. `notes.py`, `download.py`, `cli.py`.
+4. The developer runs it on the real notes. How long a large collection takes, and
+   how much memory, is not known until then. The output is private: what is wrong
+   is told as a rule, never by pasting it.
+
+After each of the first three, the developer runs the tests and mypy.
+
+## Independence from Aio64
+
+The tool depends on a specification of the notes, not on the app that writes them.
+This step needs only the files' names. The rest, with the moves in square brackets,
+becomes a public document, `docs/note-format.md`, before the pages are made.
+
+CLAUDE.md to be changed, once approved:
+
+- "written in Aio64" becomes "written to a simple specification";
+- under "Sibling repositories", `../aio64` becomes: "an app that writes such notes.
+  Read only to compare: nothing here depends on it."
