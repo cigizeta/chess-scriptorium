@@ -1,6 +1,7 @@
 # The book as an encyclopedia -- Plan
 
-Status: to be approved (2026-12-30). It replaces, in design.md, the chapters made from the
+Status: stopped (2026-12-30), see games-encyclopedia-design.md. Steps 1 and 2 were written,
+never run. It replaced, in design.md, the chapters made from the
 openings' names, the notes' titles and their lists; in pdf-plan.md, "The pages".
 
 Why: a note's title, "French Defense, after 2...d5", said nothing to the reader. In a table
@@ -65,7 +66,7 @@ Lichess's list has many lines for each code, and none is marked as the one that 
 - What is "..." in a row has its link in the row above.
 - If all the notes are within the shared moves, there are no rows: only the box and the
   moves with their links.
-- A line longer than the page's width, some nine moves, goes on in a second table under the
+- A line longer than the page's width, eight moves, goes on in a second table under the
   first, with the same row numbers.
 
 ## The pages
@@ -105,8 +106,7 @@ code's its group, a group's its volume; at the right the page's number.
 
 ## The tests
 
-- Every code of the list has its moves, and every group: none stops the tool. The groups'
-  moves are printed once, for the developer to compare with ECO's.
+- Every code of the list has its moves, and every group: none stops the tool.
 - The shared moves followed by a row give the main path of each note, for every note.
 - "..." only for what the row above has; the numbers; a move into another code; a code
   with one note; A00; a row in two tables.
@@ -124,5 +124,5 @@ After each of the first two, the developer runs the tests and mypy.
 
 ## Later
 
-- The EPUB: a table nine moves wide does not fit a phone. To be decided with its own plan.
+- The EPUB: a table eight moves wide does not fit a phone. To be decided with its own plan.
 - The website: the same tables, as wide as they need.

@@ -92,12 +92,12 @@ author is a club player is in the developer's introduction.
   adds anything to the book.
 - Neither the collection nor what is made from it is ever committed.
 
-### The openings' names
+### The openings' codes
 
 - Lichess's list (`lichess-org/chess-openings`, CC0), copied here at a pinned
-  commit. Used exactly as it is: names spelled in two ways are accepted, no
-  corrections, nothing to curate.
-- A position never has two names: if two lines lead to the same one, the first
+  commit. Used exactly as it is: no corrections, nothing to curate. Only its codes and
+  moves are printed, not its names.
+- A position never has two codes: if two lines lead to the same one, the first
   wins. A test looks for such lines.
 
 ## Which notes are published
@@ -121,43 +121,36 @@ games came from, and so on to the start.
 The paths form a tree, and each gives its position:
 
 - **the move number:** the length of the path;
-- **the opening's name:** the one of the last position on the path that has one,
+- **the opening's code,** as C01: the one of the last position on the path that has one,
   itself included;
-- **the place in the book,** by that name.
+- **the place in the book,** by that code.
 
 ## The table of contents
 
-- **Chapter, section, subsection,** from the parts of the name, "Opening:
-  Variation, Subvariation, more": the opening (before the colon, cut at a comma if
-  there is one), then the first and the second part after the colon. The rest is
-  only in the note's title. "Part" is left free, for groups of chapters if ever
-  wanted.
-- A note goes as deep as its name does, and stands before the headings of the next
-  level.
-- **One note is enough for a heading:** no thresholds, no "Other openings".
-- **Headings come in ECO order.** One with several codes takes the code of its
-  shortest line; equal codes, the shorter line first, then alphabetically. The
-  starting position comes before everything.
-- **Under one heading, the notes come depth-first,** in preorder, along the tree of
+As in the old Encyclopaedia of Chess Openings: its layout only, never its content. The
+details are in encyclopedia-plan.md. The first design had chapters made from the openings'
+names, and notes titled "French Defense, after 2...d5": those titles said nothing.
+
+- **Volumes A to E, groups C0 to C9, codes C00 to C99,** only those that have notes. The
+  starting position, which has no code, comes before everything.
+- **For each code a table** of the lines that lead to its notes. A move is a link when
+  there is a note on the position after it: a note's place in the table is its title.
+- **In one code, the notes come depth-first,** in preorder, along the tree of
   the main paths: a line to its end, then the alternatives. At a branch, the move
   most played by the masters first, then those only in the user's games, by how
-  often they were played; ties alphabetically. The whole tree is walked once from
-  the start, numbering the notes as they are met, and each heading sorts its own by
-  that number: they need not be next to each other in the tree.
+  often they were played; ties alphabetically. They are numbered in this order.
 
 ## A note on the page
 
-1. **The title, generated:** the opening's name and "after" the last move of the
-   main path: "Italian Game, after 3. Bc4", "French Defense: Exchange Variation,
-   after 3...exd5". If two are equal, both show their last two moves, "after 4. c3
-   d6", or more, until they differ. Never recorded.
+1. **Its name,** "C01, note 2", then all the moves of its main path. The number can change
+   when notes are added: never recorded.
 2. **The board,** from the FEN, always with White at the bottom. Proposed: a small
    white or black square beside it, at that side's edge, says who is to move.
    Under it, neither the FEN nor a link to analyze the position elsewhere. At most,
    on the website, a button that copies the FEN: to be decided with the website.
 3. **The text.**
-4. **The links,** "Reached from" and "Leads to", only the notes' titles: the moves
-   between, in brackets, were tried and were confusing. They follow only moves played in the user's finished games, to the nearest notes, through positions
+4. **The links,** "Reached from" and "Leads to", the notes' names with all their moves: the
+   moves between, in brackets, were tried and were confusing. They follow only moves played in the user's finished games, to the nearest notes, through positions
    without one, stopping at the first that has it. They show the transpositions,
    since the table of contents puts each note in one place only. They are there from
    the first version.
@@ -165,14 +158,14 @@ The paths form a tree, and each gives its position:
 ## The order of the book
 
 1. The title page: title, subtitle, author, with the user's cover if there is one.
-2. The contents: the introduction, the starting position, the chapters, the credits.
+2. The contents: the introduction, the starting position, the volumes, the credits.
 3. The introduction, the user's, in Markdown, unlike the notes: a file named in the
    settings, never in this repository. Then the tool's disclaimer, which is there also
    without an introduction.
 4. The notes.
 5. The credits, by the tool, with the book's license.
 
-The tool adds a disclaimer after the user's introduction: titles and move numbers
+The tool adds a disclaimer after the user's introduction: the codes and the moves
 follow the most common path to each position, and there may be others.
 
 Algebraic notation only. A switch to the descriptive one may come later, or never.
@@ -194,29 +187,18 @@ Quarto, starting from Fattorini's `docs/`, its design settled there point by poi
   notes, committed.
 - **The PDF is for the screen,** not to be printed: each note starts on a page of its
   own, and so does each heading. A page is a heading's or a note's, never both.
-- **The contents, level by level,** in the PDF and the EPUB: the book's table of contents
-  lists the chapters only. A chapter's page lists its own notes, then its sections; a
-  section's page its own notes, then its subsections; a subsection's page its notes.
-  Every entry is a link. Each group has its name above it, "Notes", "Sections" or
-  "Subsections", and there a note's title leaves out what the page already says.
-- **Chapters, sections and subsections are numbered** (to be judged on the sample): 1, 1.1,
-  1.1.1. The starting position is chapter 1, when it has a note. The introduction, the
-  credits and the notes have no number. The numbers change as the book grows, so they are
-  never to be cited.
-- **Four looks for the titles** (to be judged on the sample): a chapter's in a closed box,
-  a section's between two lines, a subsection's with a bar at its left, a note's plain, in
-  the accent color.
-- **Each heading's page** comes just before what it lists. The starting position is the
-  first chapter in the book's table of contents.
-- **The running head, in the PDF:** at the top of the page, the heading that the page's own
-  is under, "2.1 Bird Variation", as a link one level up, and the page's number. A chapter's
+- **The contents, level by level:** the book's table of contents lists the volumes only. A
+  volume's page lists its groups, and a group's page its codes: for each a small board, its
+  moves and its page, five to a page. Every entry is a link.
+- **The running head, in the PDF:** at the top of the page, the name of what the page is
+  under, "C01", as a link one level up, and the page's number. A volume's
   page has only the number. No trail and no link to the contents: books have none, and the
   PDF's bookmarks show the whole tree.
 - Proposed: the PDF's bookmarks and the EPUB's own menu show the whole tree.
 - **The website:** light only; no search, no menu, no sidebar; one layout at every
   width; a fixed bar with the name, leading home. The homepage has the
   introduction, then the whole table of contents. Above a note, a small trail:
-  Home, chapter, section, subsection.
+  Home, volume, group, code.
 - **The EPUB's cover:** a PNG made from the cover's SVG, never taller than the
   screen.
 - **The palette** is a setting, neutral if none is given. The Zibaldone's, from its

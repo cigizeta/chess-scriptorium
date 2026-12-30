@@ -1,7 +1,7 @@
 # The PDF -- Plan
 
-Status: approved (2026-12-30). Steps 1 and 2 done; step 3 written, its tests, mypy and
-the first PDF still to be run.
+Status: abandoned (2026-12-30), though it worked: the book is a website only, see
+games-encyclopedia-design.md.
 Design: design.md.
 The notes' format: `docs/note-format.md`.
 
