@@ -24,41 +24,81 @@ moves would have been printed again and again.
 - **The games are anonymous:** no name, account, site or date, and no link to them. The book
   speaks of White and Black only, as the notes do. (Whoever searches for a game's moves on
   the sites may still find it.)
-- **The levels:** volumes A to E, groups C0 to C9, codes C00 to C99.
 - **A code's table:** rows of moves, as in ECO, with "..." for what the row above has already.
-- **The numbers after the moves lead to footnotes,** as in ECO, not to notes.
-- **A footnote has the rest of the game,** to its end, with the result where ECO has its
-  evaluation. So a game's moves are printed once: the first in a row, the others in a
-  footnote.
-- **An underlined move leads to a note,** in rows and footnotes alike.
+  Only for the opening: up to a maximum number of moves. One table for each code, never
+  split: ECO splits its own only because paper ends.
+- **Three kinds of page after the contents, all small:** a code with its table, a game, a
+  note. Only links
+  between them: nothing folds, nothing is loaded later.
+- **The numbers after the moves lead to games:** they are ECO's footnotes, each on a page of
+  its own.
+- **A game's page** begins with a position, the one where the table stops, as a board (the
+  FEN itself is not printed). Then the moves from there to the end of the game, and the
+  result where ECO has its evaluation. Not the moves before: they are in the table, and no
+  move is printed twice.
+- **A game's code** is that of the position where the table stops, the first on the game's
+  page: its own, if Lichess's list has it, or that of the last position before it that the
+  list has. What comes later in the game does not count.
+- **The names:** "C01, game N" and "C01, note M".
+- **An underlined move leads to a note,** in tables and games alike.
+- **No master games any more,** and so no main paths: the rows come from the games themselves.
+  The tool needs only the games, the notes, and Lichess's list of the openings' names and
+  codes.
+- **The order of the book:** the table of contents, the tables, the games, the notes.
+- **A traditional table of contents,** the only one: the name, dots, and at the end the ECO
+  code in the place of a page number. Three levels: the letters A to E, Lichess's opening,
+  its variation. ECO's own contents, with the boards of groups and codes, are left out. A name belongs to a position and a code to
+  a table, so elsewhere they do not match: C00 has many names, and the Ruy Lopez many codes.
+- **The size to think of:** from a few games to a hundred thousand.
 - **A note's page** has the board, the text and links back to where it is reached from. Not
-  the moves of the game.
+  the moves that lead to the board.
 - **A website, and nothing else.** No PDF: it invites printing, and on paper the underlined
   moves lead nowhere. No EPUB: wide tables do not fit its readers' screens.
+- **The target folder is an argument of the command,** not a setting. The tool creates it, or
+  finds it empty: otherwise it stops. It never deletes anything there, and never runs Git
+  there. It is outside the repository where the book is published.
+- **A helper script syncs that folder into the book's repository,** as a separate step. It
+  ships with the tool, and both folders are its arguments: no repository is named in it.
+  Committing and pushing stay by hand. No `rm -r` anywhere in the process.
 - Pieces are letters, and captures have their `x`.
 
 ## Proposed, to be confirmed
 
 - Rows as deep as ECO's, to about move 12.
-- Each different line within that depth has a row. The number after its last move leads to the
-  footnote with the rest of the game.
-- Games that share a whole row share its footnote, one after the other, with semicolons.
-- A game that ends within the table has only its result in the footnote.
+- Each different line within that depth has a row. The number after its last move leads to
+  the game. A row that several games share ends with several numbers.
+- The order of the rows: at a branch, the move played in most of the games comes first; ties
+  alphabetically.
+- The details of the table of contents: in the order of the codes; only the names that the
+  games reach; each line a link to its code's table. A name with codes under several letters
+  is under each of them. It is the home page, or comes just after the introduction.
+- A game's page has a link back to its row. A game that ended within the table shows its last
+  position and the result.
+- Under a note's text, "Found in" lists the tables and the games that reach it. It shows the
+  transpositions too, so "Reached from" and "Leads to" go.
+- The numbers of games and notes can change as the book grows; the addresses of their pages
+  never do. A note's is its position in Base32, as before. A game's is computed from its
+  moves, never from its ID on a site, which would tell who played.
+- A note's code: that of its position, if Lichess's list has it; otherwise that of the first
+  game of the book that reaches it. In a code, the notes are numbered as they are met: along
+  the table, row by row, then game by game.
+- The site is made whole before anything is written to the target folder, so that an error
+  leaves it empty.
 
 ## Open
 
-- Whether a note opens on a page of its own, or beside the table, so that the reader does
-  not lose the place.
+- How the helper script syncs. Proposed: it is a command of the tool, `sync`; it lists
+  what it adds, changes and removes, removes only pages that are no longer in the site, and
+  stops if there are uncommitted changes.
 - Whether the site can also be downloaded, to be read offline.
 - Where the cover goes: on the home page?
 - What becomes of the code that makes the PDF, and whether Quarto is still needed.
-- What a note is called, now that its number is not in the table.
-- Whether many games in one code make a table too long to be read, and what to do then.
-- Whether the main paths and the master games are still needed: the rows come from the games
-  themselves. They may still give the order of the rows.
-- Which code a game goes under when its moves pass through several, and what happens to one
-  that transposes.
-- Whether the notes' "Reached from" and "Leads to" are still needed.
+- Whether thousands of rows in one code are ever a problem: to be seen if it happens. A lower
+  maximum of moves makes the tables shorter.
+- The row of a game that comes to its code by another order of moves: the moves above the
+  table are not its own.
+- "Found in" for a position that very many games reach, as the one after 1. e4: perhaps only
+  the tables, when the position is within them.
 - Whether endings need a place of their own, by material.
 - The note on the starting position.
 
