@@ -10,7 +10,6 @@ from pathlib import Path
 
 from chess_scriptorium.keys import Key, key_from_note_name
 
-BRANCH = "refs/heads/main"
 FOLDER = "notes"
 
 
@@ -20,17 +19,18 @@ class NotesError(Exception):
 
 @dataclass(frozen=True)
 class NotesRepository:
-    """What is committed to the local branch main, and nothing else."""
+    """The commit checked out, whatever branch or tag it is. Changes not committed do
+    not count."""
 
     path: Path
 
     def keys(self) -> list[Key]:
-        names = self._git("ls-tree", "--name-only", "-z", f"{BRANCH}:{FOLDER}")
+        names = self._git("ls-tree", "--name-only", "-z", f"HEAD:{FOLDER}")
         return [key_from_note_name(name) for name in names.split("\0") if name]
 
     def latest_commit(self) -> str:
-        """The day of the latest commit, so that an old clone is noticed."""
-        return self._git("log", "-1", "--format=%cs", BRANCH).strip()
+        """Its day, so that an old clone is noticed."""
+        return self._git("log", "-1", "--format=%cs", "HEAD").strip()
 
     def _git(self, *arguments: str) -> str:
         done = subprocess.run(

@@ -18,8 +18,8 @@ changed, and prints:
 - on the standard error, the date of the notes' latest commit, and the notes left
   out because their position is in no finished game.
 
-Without master games, the paths come from the user's alone. Only the branch `main`
-of the notes' repository is read.
+Without master games, the paths come from the user's alone. The notes are
+those of the commit checked out in their repository, whatever branch or tag it is.
 
 ## What it reads
 

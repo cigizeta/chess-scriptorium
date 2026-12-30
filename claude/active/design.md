@@ -199,9 +199,9 @@ Quarto, starting from Fattorini's `docs/`, its design settled there point by poi
 - The FEN in small type under the board, to be copied.
 - The starting position is titled "The starting position".
 - In the clone, the notes are read through Git, not from the files on disk:
-  Windows ignores case in file names, and `N` and `n` are different pieces. Only
-  the branch `main` (decided): notes written on another one enter the book when
-  the user merges them there. The date of the latest commit is
+  Windows ignores case in file names, and `N` and `n` are different pieces. The
+  commit checked out (decided), whatever branch or tag it is: the user chooses
+  with Git, and the tool knows no branch's name. The date of the latest commit is
   printed, so that an old clone is noticed.
 - The master games are optional: without them, the main paths come from the user's
   games alone.

@@ -21,15 +21,19 @@ def git(folder: Path, *arguments: str, given: str = "") -> str:
     return done.stdout.decode().strip()
 
 
-def repository(folder: Path, names: list[str], branch: str = "main") -> NotesRepository:
+def commit(folder: Path, names: list[str], branch: str) -> None:
     """Made without files on disk, where Windows would join names that differ only in
     capitals."""
-    git(folder, "init", "--quiet")
     note = git(folder, "hash-object", "-w", "--stdin", given="An invented note.\n")
     notes = git(folder, "mktree", given="".join(f"100644 blob {note}\t{name}\n" for name in names))
     root = git(folder, "mktree", given=f"040000 tree {notes}\tnotes\n")
-    commit = git(folder, "commit-tree", root, "-m", "Invented")
-    git(folder, "update-ref", f"refs/heads/{branch}", commit)
+    made = git(folder, "commit-tree", root, "-m", "Invented")
+    git(folder, "update-ref", f"refs/heads/{branch}", made)
+
+
+def repository(folder: Path, names: list[str]) -> NotesRepository:
+    git(folder, "init", "--quiet", "--initial-branch=one")
+    commit(folder, names, "one")
     return NotesRepository(folder)
 
 
@@ -44,7 +48,15 @@ def test_a_wrong_name_stops(tmp_path: Path) -> None:
         repository(tmp_path, [WHITE_KNIGHT, "something.md"]).keys()
 
 
-def test_only_main_is_read(tmp_path: Path) -> None:
-    notes = repository(tmp_path, [WHITE_KNIGHT], "other")
+def test_what_is_checked_out_is_read(tmp_path: Path) -> None:
+    notes = repository(tmp_path, [WHITE_KNIGHT])
+    commit(tmp_path, [WHITE_KNIGHT, BLACK_KNIGHT], "two")
+    assert len(notes.keys()) == 1
+    git(tmp_path, "symbolic-ref", "HEAD", "refs/heads/two")
+    assert len(notes.keys()) == 2
+
+
+def test_no_notes_stops(tmp_path: Path) -> None:
+    git(tmp_path, "init", "--quiet")
     with pytest.raises(NotesError):
-        notes.keys()
+        NotesRepository(tmp_path).keys()
