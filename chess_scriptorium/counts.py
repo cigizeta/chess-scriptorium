@@ -4,6 +4,7 @@ import hashlib
 import os
 from collections import Counter
 from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
+from compression import zstd
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -86,10 +87,16 @@ def read_games(handle: TextIO) -> Iterator[RawGame]:
 
 
 def read_files(paths: Iterable[Path]) -> Iterator[RawGame]:
-    """Old collections are not always UTF-8: only players' names suffer from it."""
     for path in paths:
-        with path.open(encoding="utf-8", errors="replace") as handle:
+        with _open(path) as handle:
             yield from read_games(handle)
+
+
+def _open(path: Path) -> TextIO:
+    """Old collections are not always UTF-8: only players' names suffer from it."""
+    if path.suffix == ".zst":
+        return zstd.open(path, "rt", encoding="utf-8", errors="replace")
+    return path.open(encoding="utf-8", errors="replace")
 
 
 def _step(source: Key, written: str) -> _Step | None:

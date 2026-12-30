@@ -5,7 +5,7 @@ For now it only prints the book's table of contents.
 
 ## Running it
 
-It needs Python 3.11 or later, and Git.
+It needs Python 3.14 or later, and Git.
 
 ```bash
 python -m venv .venv

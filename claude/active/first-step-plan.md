@@ -65,7 +65,7 @@ move from a position, even if the position repeats.
 
 ## The code
 
-Python 3.11 or later, cloned and run from its folder, as lichess-bot is: the user
+Python 3.14 or later (it reads `.pgn.zst` by itself), cloned and run from its folder, as lichess-bot is: the user
 makes an environment, installs `requirements.txt`, and runs `chess-scriptorium.py`.
 Nothing is packaged or installed. The modules are in `chess_scriptorium/`. Type hints
 checked by mypy in strict mode, tests by pytest, both in the same `requirements.txt`. The only dependency of the tool itself is python-chess, its version and its

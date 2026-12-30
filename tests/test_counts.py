@@ -1,4 +1,5 @@
 import io
+from compression import zstd
 from pathlib import Path
 
 import pytest
@@ -72,6 +73,12 @@ def test_an_old_encoding_does_not_stop_the_reading(tmp_path: Path) -> None:
     path = tmp_path / "old.pgn"
     path.write_bytes('[White "Jos\u00e9"]\n\n1. e4 *\n'.encode("latin-1"))
     assert [game.moves for game in read_files([path])] == [("e4",)]
+
+
+def test_a_compressed_file(tmp_path: Path) -> None:
+    path = tmp_path / "games.pgn.zst"
+    path.write_bytes(zstd.compress(b"1. e4 *\n\n1. d4 *\n"))
+    assert [game.moves for game in read_files([path])] == [("e4",), ("d4",)]
 
 
 def test_a_game_counts_once_for_a_move() -> None:

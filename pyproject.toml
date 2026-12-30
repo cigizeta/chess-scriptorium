@@ -3,7 +3,7 @@
 
 [tool.mypy]
 strict = true
-python_version = "3.11"
+python_version = "3.14"
 files = ["chess_scriptorium", "tests"]
 
 [tool.pytest.ini_options]
