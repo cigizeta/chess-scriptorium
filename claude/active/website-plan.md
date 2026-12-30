@@ -1,6 +1,6 @@
 # The website -- Plan
 
-Status: approved (2026-12-30). Steps 1 and 2 written; step 3, judging the sample, under way.
+Status: approved (2026-12-30). Steps 1 to 3 done, and the README; `sync` is next.
 Design: games-encyclopedia-design.md. What this plan adds to it is marked "new".
 
 ## The commands
