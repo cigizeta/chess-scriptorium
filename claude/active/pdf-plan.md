@@ -1,6 +1,7 @@
 # The PDF -- Plan
 
-Status: approved (2026-12-30). Steps 1 and 2 written, their tests and mypy not run yet; the real notes are all read.
+Status: approved (2026-12-30). Steps 1 and 2 done; step 3 written, its tests, mypy and
+the first PDF still to be run.
 Design: design.md.
 The notes' format: `docs/note-format.md`.
 
@@ -27,16 +28,18 @@ chapter, the boards as SVG files beside them, and the settings of Quarto. Quarto
 PDF by Typst.
 
 - **Fattorini's setup** (decided): Quarto's own book template, orange-book, with
-  Fattorini's changes: 17 x 24 cm, 12 pt, chapter titles in a closed box, nothing numbered,
+  Fattorini's changes: 17 x 24 cm, 12 pt, chapter titles in a closed box,
   contents that list the chapters only. Its links' footnotes are not taken: they are for
   paper.
-- **Our changes to it:** the trail instead of its header, and a page of their own for
+- **Our changes to it:** our running head instead of its header, and a page of their own for
   sections, subsections and notes.
 - **Blank pages before chapters** are accepted in version 1 (decided): orange-book starts
   each on an odd page, with no option.
 - **A file for each chapter,** its notes inside; the introduction, the starting position
-  and the credits are files of their own, and so entries of the contents. The EPUB
-  can start from the same files.
+  and the credits are files of their own, and so entries of the contents.
+- **Inside a chapter's file, Typst's code,** not Markdown: the notes are in strings, where no
+  character means anything, neither to Pandoc nor to Typst. So the EPUB will need its own
+  writer of the pages, from the same data.
 - **Side margins** of 2 cm, to be judged on the sample. Fattorini's 1.3 cm are for code.
 - **The same input gives the same book:** the PDF has no date of its own.
 
@@ -45,10 +48,10 @@ PDF by Typst.
 In order: the title page, the contents, the introduction with the disclaimer, the note on
 the starting position, the chapters, the credits.
 
-- **A heading's page:** the trail, the title, then the links: its own notes, then the
-  headings of the next level. A chapter's title is in the closed box; a section's and a
-  subsection's are smaller, without it.
-- **A note's page:** the trail, the title, the board, the text, "Reached from" and "Leads
+- **A heading's page:** the running head, the title, then the links: its own notes, then the
+  headings of the next level. Each level's title has its own look: a closed box for a
+  chapter, two lines for a section, a bar at the left for a subsection. A note's is plain.
+- **A note's page:** the running head, the title, the board, the text, "Reached from" and "Leads
   to". What does not fit goes on to the next page. A link's title is not printed when
   there is nothing under it.
 - **The board:** drawn by python-chess, White at the bottom, with coordinates, its squares
@@ -87,9 +90,8 @@ given. `toc` goes on working without `[book]`.
 - `notes.py`: gives the notes with their text, not only the keys. A note without text
   is an error.
 - `links.py`: the nearest notes before and after each, by the moves in the user's games.
-  Circles in the moves are walked once. The most played of several ways is the one whose
-  least played move was played most; then the shortest; then alphabetically.
-- `pages.py`: the book as Markdown, from the contents, the notes and the links.
+  Circles in the moves are walked once.- `typeset.py`: the text of a note as Typst's code, the moves with their numbers.
+- `pages.py`: the files of the book, from the contents, the notes and the links.
 - `boards.py`: the SVG.
 - `pdf.py`: writes the folder and runs Quarto; a failure is shown as Quarto says it.
 - `template/`: Quarto's settings and the Typst files changed, from Fattorini's.
@@ -102,8 +104,9 @@ tool stops.
 ## The sample book
 
 In `sample/`: some ten invented notes, a few invented games in PGN, an introduction, and
-settings. Its notes are files in a folder, not in a Git repository of their own: they are
-read from there. It must have at least: the starting position; a chapter with its own
+settings (`sample.py` reads them). Its notes are files in a folder, not in a Git repository of
+their own: they are read from there. Their names say what each is for, and the position is only
+in the header. It must have at least: the starting position; a chapter with its own
 note and a section; a subsection; two equal titles made longer; a transposition; a
 note longer than a page; nested variations; every evaluation; Markdown's and Typst's
 characters in the prose.
@@ -117,7 +120,7 @@ Its sources are committed, its PDF is not.
   captures written in full.
 - The text: characters that mean something to Markdown or Typst; line breaks.
 - Links: nearest only, through positions without notes, transposed, in a circle.
-- Pages: the order, each heading's links, the trail; the sample book whole, as Markdown.
+- Pages: the order, each heading's links; the sample book whole, as Markdown.
 - Quarto itself is not run by the tests: the developer looks at the sample's PDF.
 
 ## To check while writing
@@ -126,9 +129,8 @@ Not known yet, each could change a detail above:
 
 - how orange-book's header is replaced, and whether links between chapters and the
   bookmarks work down to the notes;
-- orange-book's license, and that of Fattorini's files taken from Quarto;
-- the license of python-chess's drawings of the pieces, for the credits: to see whether
-  they are Colin M.L. Burnett's, as on the developer's cover, under the BSD license there;
+- the exact license of the pieces' drawings in python-chess, before publishing: they are Colin
+  M.L. Burnett's, the same as on the developer's cover (orange-book is MIT-0);
 - which of Typst's built-in fonts have all the evaluations' signs.
 
 ## The steps

@@ -16,3 +16,22 @@ chesscom = ["your-name"]
 # Optional: any PGN files, also compressed (.pgn.zst), for the most common path to
 # each position.
 files = []
+
+[book]
+# Needed to make the book, not for the table of contents.
+title = "Your Title"
+author = "Your Name"
+# All the others are optional.
+# subtitle = "Your Subtitle"
+# language = "en"
+# A Markdown file, printed before the notes.
+# introduction = "../your-book/introduction.md"
+# An image (PNG, JPEG or SVG) as the first page, instead of the title and the author.
+# cover = "../your-book/cover.png"
+# One line, printed in the credits.
+# license = "All rights reserved."
+
+# [book.palette]
+# paper = "#ffffff"
+# text = "#1a1a1a"
+# accent = "#2b4a6b"

@@ -5,11 +5,12 @@ notes are read in their new format. The design is in design.md. Next:
 
 1. The specification of the notes, `docs/note-format.md`: written, for the developer
    to read.
-2. The PDF, on a sample book of invented notes: its plan, pdf-plan.md, is
-   approved. It begins with the parser of the moves.
+2. The PDF, on a sample book of invented notes (pdf-plan.md): it works, but the notes'
+   titles said nothing to the reader. The book is to be laid out again as an
+   encyclopedia of openings, with tables of moves (encyclopedia-plan.md): the plan is
+   written, to be approved.
 3. Then the EPUB, and the website last (proposed). Fattorini's `docs/` and `bin/site`
-   have the working setup of all three. With the parser, a note without text
-   stops the tool too (decided; the specification says so, the code not yet).
+   have the working setup of all three.
 4. Publishing, only when the developer says so.
 
 Done: the command that prints the table of contents (first-step-plan.md), and the

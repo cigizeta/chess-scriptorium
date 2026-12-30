@@ -156,12 +156,11 @@ The paths form a tree, and each gives its position:
    Under it, neither the FEN nor a link to analyze the position elsewhere. At most,
    on the website, a button that copies the FEN: to be decided with the website.
 3. **The text.**
-4. **The links,** "Reached from" and "Leads to", with the moves between: only moves
-   played in the user's finished games, to the nearest notes, through positions
+4. **The links,** "Reached from" and "Leads to", only the notes' titles: the moves
+   between, in brackets, were tried and were confusing. They follow only moves played in the user's finished games, to the nearest notes, through positions
    without one, stopping at the first that has it. They show the transpositions,
    since the table of contents puts each note in one place only. They are there from
-   the first version; if several ways join the same two notes, the most played is
-   shown.
+   the first version.
 
 ## The order of the book
 
@@ -198,10 +197,21 @@ Quarto, starting from Fattorini's `docs/`, its design settled there point by poi
 - **The contents, level by level,** in the PDF and the EPUB: the book's table of contents
   lists the chapters only. A chapter's page lists its own notes, then its sections; a
   section's page its own notes, then its subsections; a subsection's page its notes.
-  Every entry is a link. Each heading's page comes just before what it lists. The
-  starting position, before every chapter, is in the book's table of contents.
-- **The way back up:** at the top of every page a small trail of links, "Contents ›
-  Ruy Lopez › Bird Variation", as on the website.
+  Every entry is a link. Each group has its name above it, "Notes", "Sections" or
+  "Subsections", and there a note's title leaves out what the page already says.
+- **Chapters, sections and subsections are numbered** (to be judged on the sample): 1, 1.1,
+  1.1.1. The starting position is chapter 1, when it has a note. The introduction, the
+  credits and the notes have no number. The numbers change as the book grows, so they are
+  never to be cited.
+- **Four looks for the titles** (to be judged on the sample): a chapter's in a closed box,
+  a section's between two lines, a subsection's with a bar at its left, a note's plain, in
+  the accent color.
+- **Each heading's page** comes just before what it lists. The starting position is the
+  first chapter in the book's table of contents.
+- **The running head, in the PDF:** at the top of the page, the heading that the page's own
+  is under, "2.1 Bird Variation", as a link one level up, and the page's number. A chapter's
+  page has only the number. No trail and no link to the contents: books have none, and the
+  PDF's bookmarks show the whole tree.
 - Proposed: the PDF's bookmarks and the EPUB's own menu show the whole tree.
 - **The website:** light only; no search, no menu, no sidebar; one layout at every
   width; a fixed bar with the name, leading home. The homepage has the

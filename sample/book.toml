@@ -1,0 +1,6 @@
+[book]
+title = "A Sample Book"
+subtitle = "Invented notes on chess positions"
+author = "Nobody"
+introduction = "introduction.md"
+license = "The notes of this sample are invented, and say nothing true about chess."
