@@ -1,7 +1,8 @@
 # The website -- Plan
 
 Status: approved (2026-12-30). Steps 1 to 3 done, and the README; `sync` is next.
-Design: games-encyclopedia-design.md. What this plan adds to it is marked "new".
+This document describes the tool as it is, but for `sync`. The reasons behind it are in
+games-encyclopedia-design.md; what this plan adds to that is marked "new".
 
 ## The commands
 
@@ -118,12 +119,11 @@ Copies a site into a folder of a Git repository, so that Git sees only what chan
 - `own_games.py`: the result. `counts.py` goes: what reads the PGN moves to `games.py`, which
   also plays the games and tells one from another.
 - `tables.py`: codes, rows, numbers of games and notes. `contents.py`: the contents.
-- `html.py`: the pages; `boards.py`: the drawings; `typeset.py`: a note's text as HTML.
-- `site.py`: writes the folder. `sync.py`.
+- `pages.py`: the pages, as HTML; `boards.py`: the drawings; `typeset.py`: a note's text as HTML.
+- `site.py`: writes the folder. `sync.py`: not written yet.
 - `settings.py`: `[masters]` goes. An old settings file that has it stops the tool with a
   clear message.
-- They go: `paths.py`, `links.py`, `pages.py`, `pdf.py`, `template/`, with their tests. I
-  cannot delete files: the developer does it, with commands given.
+- Gone: `counts.py`, `paths.py`, `links.py`, `pdf.py`, `template/`, with their tests.
 - `sample/`: games with a result; two that share a row; one by another order of moves; one
   shorter than a table; one long, with notes beyond the table; two that reach one position.
 - README, `settings.example.toml` and the first line of CLAUDE.md: brought up to date.
@@ -132,7 +132,7 @@ Copies a site into a folder of a Git repository, so that Git sees only what chan
 
 - Every page's links lead to a page or a row that exists. Every note published is reached by
   an underlined move, except the starting position's.
-- The moves above a table, with a row, then with those on the game's page, are the whole game,
+- The moves above a table, with a row, then with those in its footnote, are the whole game,
   for every game of the sample.
 - No name, account, site, date or game ID in any page.
 - The same input gives the same files.

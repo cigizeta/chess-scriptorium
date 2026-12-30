@@ -1,9 +1,8 @@
 # TODO
 
 **Resume here (2026-12-30):** the website works on the sample, and its tests and type check
-pass. The design is in games-encyclopedia-design.md, and the plan, which is the more up to
-date of the two, in website-plan.md. The developer is writing more notes before making the
-real book.
+pass. Read website-plan.md first: it describes the tool as it is. The developer is writing more
+notes, and comes back when there are enough to make their real book, a Zibaldone, public.
 
 Next, in this order:
 
@@ -12,13 +11,12 @@ Next, in this order:
 2. The real book, with `site`: the developer judges it. Before that, `settings.toml` must
    follow the present `settings.example.toml`, which has no master games.
 3. Publishing, only when the developer says so. Some notes may be about games still being
-   played: check that only finished games are in the book.
-
-To tidy up:
-
-- CLAUDE.md still says that the tool makes a PDF and an EPUB.
-- games-encyclopedia-design.md still describes pages for the games. design.md, pdf-plan.md
-  and encyclopedia-plan.md are superseded: to move to `archived/`.
+   played: a finished game can reach the same position, and then the note is in the book.
+   The developer checks this before publishing. Also to settle then: the exact license of the
+   pieces' drawings.
+4. Chess Scriptorium in the list of projects on the developer's page: its logo is in
+   `docs/logo/`, for light and dark backgrounds. The entry is ready in
+   `data/webpage-preview/index.html`, which Git ignores, if it is still there.
 
 Later: an icon for the browser's tab. A lone pawn is Chess.com's, and a lone tree is a common
 symbol; the logo has both, and is too detailed for 16 pixels.

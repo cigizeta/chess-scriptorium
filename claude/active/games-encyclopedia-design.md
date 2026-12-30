@@ -1,7 +1,9 @@
 # An encyclopedia of the user's games -- Design
 
-Status: under discussion (2026-12-30). No plan and no code yet. Where it differs from
-design.md and encyclopedia-plan.md, this one holds.
+Status: superseded by website-plan.md (2026-12-30), which is written and holds wherever the two
+differ. Kept for the reasons behind the decisions. What changed after it: games have no pages,
+but footnotes under their table; only games annotated to the end are in the book; notes are
+numbered through the whole book; there is no "Found in".
 
 ## The idea
 
