@@ -3,8 +3,8 @@
 **Resume here (2026-12-30):** the first step works on real notes and games, and the
 notes are read in their new format. The design is in design.md. Next:
 
-1. The specification of the notes, `docs/note-format.md`: the names, the header, the
-   text, the moves in square brackets.
+1. The specification of the notes, `docs/note-format.md`: a draft is written, for the
+   developer to read.
 2. The design of the pages: the points still open in design.md, one at a time, then
    a plan. Proposed: the PDF first, then the EPUB, and the website last; the look
    judged on a sample book of invented notes.
