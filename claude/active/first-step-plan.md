@@ -1,7 +1,7 @@
 # The first step -- Plan
 
-Status: approved (2026-12-30). Step 1 done; step 2 written, its tests not
-run yet. Design: design.md.
+Status: approved (2026-12-30). Steps 1 and 2 done; step 3 written, its
+tests not run yet. Design: design.md.
 
 One command prints the table of contents as text, from real notes and games.
 No page is made, and the text of the notes is not read: only their names.
@@ -35,11 +35,11 @@ another branch than `main`.
   positions are skipped. Any failed download stops the tool. A correspondence game
   can end long after it began, so asking only for games begun since the last time
   would miss some:
-  - Lichess: the games begun since the last download, and all the correspondence
-    ones again;
-  - Chess.com: the monthly archives, from the last month already there.
-
-  Both to be checked against the sites' documentation when this is written.
+  - Lichess: its documentation does not say whether "since" is a game's beginning
+    or its end. The live games of more than a day ago are kept for good; the later
+    ones, and all the correspondence ones, are asked for again each time.
+  - Chess.com: the monthly archives, by the month of the game's end. The last two
+    already there are asked for again, since the site can be a day late.
 - **The master games,** from any PGN files. Each game counts up to its last position
   named by Lichess; one that has none counts for nothing. No minimum of games. The
   counts are kept in `data/`, and made again only when the files or the names
