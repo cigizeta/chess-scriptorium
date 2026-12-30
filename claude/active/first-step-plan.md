@@ -1,13 +1,14 @@
 # The first step -- Plan
 
-Status: to be approved (2026-12-30). Design: design.md.
+Status: approved (2026-12-30). Step 1 done; step 2 written, its tests not
+run yet. Design: design.md.
 
 One command prints the table of contents as text, from real notes and games.
 No page is made, and the text of the notes is not read: only their names.
 
 ## The command
 
-    chess-scriptorium toc <notes repository> [--masters <file.pgn>]...
+    python chess-scriptorium.py toc <notes repository> [--masters <file.pgn>]...
 
 It downloads the user's new games, counts the master games if their files have
 changed, and prints:
@@ -64,8 +65,10 @@ move from a position, even if the position repeats.
 
 ## The code
 
-Python, with a `src/` layout, type hints checked by mypy in strict mode, tests by
-pytest. The only dependency of the tool itself is python-chess, its version and its
+Python 3.11 or later, cloned and run from its folder, as lichess-bot is: the user
+makes an environment, installs `requirements.txt`, and runs `chess-scriptorium.py`.
+Nothing is packaged or installed. The modules are in `chess_scriptorium/`. Type hints
+checked by mypy in strict mode, tests by pytest, both in the same `requirements.txt`. The only dependency of the tool itself is python-chess, its version and its
 license checked and pinned at the start; downloads use the standard library.
 
 - `keys.py`: a position's key, from a board and from a note's name.
@@ -96,7 +99,7 @@ With invented games and notes only, and no network:
 
 ## The steps
 
-1. The project: `pyproject.toml`, the names' files, `keys.py`, `openings.py`.
+1. The project: the requirements, the names' files, `keys.py`, `openings.py`.
 2. `counts.py`, `paths.py`, `contents.py`.
 3. `notes.py`, `download.py`, `cli.py`.
 4. The developer runs it on the real notes. How long a large collection takes, and
@@ -111,8 +114,4 @@ The tool depends on a specification of the notes, not on the app that writes the
 This step needs only the files' names. The rest, with the moves in square brackets,
 becomes a public document, `docs/note-format.md`, before the pages are made.
 
-CLAUDE.md to be changed, once approved:
-
-- "written in Aio64" becomes "written to a simple specification";
-- under "Sibling repositories", `../aio64` becomes: "an app that writes such notes.
-  Read only to compare: nothing here depends on it."
+CLAUDE.md says the same.

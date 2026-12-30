@@ -1,7 +1,7 @@
 # CLAUDE.md -- Chess Scriptorium
 
 **Chess Scriptorium** is a command-line tool, written in Python, that turns notes on
-chess positions, written in Aio64, into a book: a website, a PDF and an EPUB.
+chess positions, written to a simple specification, into a book: a website, a PDF and an EPUB.
 
 ## Never leak secrets or sensitive information
 
@@ -104,9 +104,8 @@ input always gives the same book.
 
 Read to compare, never written to from here:
 
-- `../aio64`: the app that writes the notes. `MoveLines.kt` and `MoveLinesTest.kt`
-  have the syntax of the moves in square brackets; `bookGen` makes the book of
-  master games; `openings/` has the names, with their source.
+- `../aio64`: an app that writes such notes. Read only to compare: nothing here
+  depends on it.
 - `../fattorini`: its `docs/` is a book made with Quarto, whose look this one
   starts from.
 

@@ -1,3 +1,9 @@
 # Downloaded games, books of master games and the books made here: never committed.
 /data/
 .claude/settings.local.json
+
+# Python.
+.venv/
+__pycache__/
+.mypy_cache/
+.pytest_cache/

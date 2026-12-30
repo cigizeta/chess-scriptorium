@@ -1,0 +1,11 @@
+# Only the settings of the development tools: the program is run from its folder,
+# never installed.
+
+[tool.mypy]
+strict = true
+python_version = "3.11"
+files = ["chess_scriptorium", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
