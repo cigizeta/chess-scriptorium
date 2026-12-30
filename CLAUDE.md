@@ -87,8 +87,8 @@ Developed on native Windows, not WSL. The shell is **Git Bash**, never
 PowerShell or cmd: every command in a fenced block uses Bash syntax.
 
 - Windows ignores upper and lower case in file names: two names that differ only
-  in that are one file. Notes' names can, so they are never checked out by the
-  tool nor used as names of the files it writes.
+  in that are one file. A FEN's capitals matter, so files are named after its
+  Base32, never after the FEN itself.
 - Text files are read and written as UTF-8 with `\n`, always said explicitly:
   Python's defaults on Windows are others.
 - Git Bash rewrites arguments that look like Unix paths when calling native

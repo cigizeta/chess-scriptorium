@@ -19,7 +19,7 @@ from chess_scriptorium.counts import (
     save,
 )
 from chess_scriptorium.download import DownloadError, download
-from chess_scriptorium.keys import InvalidNoteName, Key, note_name
+from chess_scriptorium.keys import InvalidNoteName, Key
 from chess_scriptorium.notes import NotesError, NotesRepository
 from chess_scriptorium.openings import Line, Openings, index, read_lines
 from chess_scriptorium.own_games import UnknownFormat, read_own
@@ -78,11 +78,11 @@ def print_contents(settings: Settings) -> None:
     sys.stdout.write(render(build(main_paths(published, masters, own), openings)))
     sys.stdout.flush()
 
-    left_out = sorted(note_name(key) for key in keys if key not in played)
+    left_out = sorted(key for key in keys if key not in played)
     if left_out:
         _say(f"\nLeft out, being in no finished game that counts: {len(left_out)}")
-        for name in left_out:
-            _say(f"  {name}")
+        for key in left_out:
+            _say(f"  {key}")
 
 
 def _count_masters(paths: Sequence[Path], lines: list[Line], openings: Openings) -> Counts:

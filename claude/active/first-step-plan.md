@@ -4,7 +4,8 @@ Status: approved (2026-12-30). Steps 1 and 2 done; step 3 written, its
 tests not run yet. Design: design.md.
 
 One command prints the table of contents as text, from real notes and games.
-No page is made, and the text of the notes is not read: only their names.
+No page is made, and the text of the notes is not used: only their names, and their
+headers to check them (note-format-plan.md).
 
 ## The command
 
@@ -23,8 +24,8 @@ those of the commit checked out in their repository, whatever branch or tag it i
 
 ## What it reads
 
-- **The notes' names,** through Git (`git ls-tree`), never from the files on disk.
-  A name that is not a valid key stops the tool.
+- **The notes' names and headers,** through Git (`git ls-tree`, `git cat-file`), never
+  from the files on disk. Whatever is not in the format stops the tool.
 - **The settings,** from `settings.toml`, in this folder and ignored by Git: where the
   notes and the master games are, the accounts, and optionally `finished_since`:
   games that ended before that day (UTC) do not count. `settings.example.toml` is
@@ -74,7 +75,7 @@ license checked and pinned at the start; downloads use the standard library.
 - `keys.py`: a position's key, from a board and from a note's name.
 - `openings.py`: the names by position, and each heading's ECO code.
 - `settings.py`: the settings.
-- `notes.py`: the notes' names, through Git.
+- `notes.py`: the notes' names, and their headers checked, through Git.
 - `download.py`: the user's games, as the sites send them.
 - `own_games.py`: those that count, from the files downloaded.
 - `counts.py`: how many games played each move, from PGN, and the file that keeps
@@ -87,8 +88,8 @@ license checked and pinned at the start; downloads use the standard library.
 
 With invented games and notes only, and no network:
 
-- keys: castling, en passant legal, pinned and absent; names that differ only in
-  capitals; invalid ones;
+- keys: castling, en passant legal, pinned and absent; FENs that differ only in
+  capitals; invalid names;
 - names: all twenty first moves have one, so that every note but the starting
   position has a chapter; the lines leading to the same position are looked for,
   and the first wins;
@@ -113,7 +114,7 @@ After each of the first three, the developer runs the tests and mypy.
 ## Independence from Aio64
 
 The tool depends on a specification of the notes, not on the app that writes them.
-This step needs only the files' names. The rest, with the moves in square brackets,
+This step needs only the files' names and headers. The rest, with the moves in square brackets,
 becomes a public document, `docs/note-format.md`, before the pages are made.
 
 CLAUDE.md says the same.

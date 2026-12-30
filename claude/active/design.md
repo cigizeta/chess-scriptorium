@@ -33,13 +33,15 @@ developer says so.
 
 ### The notes
 
-- `notes/<key>.md` in the notes' repository. The key is the FEN without its two counters:
-  pieces, side to move, castling, en passant. `/` is written `-`, and spaces `_`:
-  `r1bqkbnr-pppp1ppp-2n5-4p3-2B1P3-5N2-PPPP1PPP-RNBQK2R_b_KQkq_-.md`. To read it:
-  split on `_`, then `-` is `/` in the first field only.
-- En passant is there only when the capture is legal. Capitals matter.
-- UTF-8, `\n`. A header between two lines `---`, usually empty: fields the tool
-  does not know are ignored, `draft` among them, which older notes may have.
+- `notes/<name>.md` in the notes' repository. The name is the FEN in Base32: RFC 4648's
+  alphabet, in lower case, without the final `=`. The FEN is without its two counters:
+  pieces, side to move, castling, en passant only when the capture is legal.
+  `4k3/8/8/8/8/8/8/4K3 w - -` gives `grvtglzyf44c6obphaxtqlzyf42ewmzao4qc2ibn`.
+- UTF-8, `\n`. A header between two lines `---`, with exactly one line
+  `fen: <the same FEN>`. Fields the tool does not know are ignored.
+- **The format is required:** a file in `notes/` that is not a note, or a header
+  without its `fen:` or with one that contradicts the name, stops the tool. Skipped,
+  it would never be noticed.
 - The text is plain, not Markdown: every character is printed as typed, line
   breaks kept. So whatever means something to Markdown or Typst is escaped.
 
@@ -161,8 +163,8 @@ Algebraic notation only. A switch to the descriptive one may come later, or neve
 
 ## The website's addresses
 
-A note's address is its FEN in Base32, in lower case and without the final `=`,
-then `.html`. It never changes. An encoding, not a hash: two notes can never share
+A note's address is its file's name, with `.html` instead of `.md`: the FEN without its
+two counters, in Base32, made by the same function for both. It never changes. An encoding, not a hash: two notes can never share
 one, so there is nothing to check. Not Base64, nor the FEN itself: Windows, where
 the pages are written, ignores upper and lower case.
 
@@ -199,10 +201,10 @@ Quarto, starting from Fattorini's `docs/`, its design settled there point by poi
 - The FEN in small type under the board, to be copied.
 - The starting position is titled "The starting position".
 - In the clone, the notes are read through Git, not from the files on disk:
-  Windows ignores case in file names, and `N` and `n` are different pieces. The
-  commit checked out (decided), whatever branch or tag it is: the user chooses
-  with Git, and the tool knows no branch's name. The date of the latest commit is
-  printed, so that an old clone is noticed.
+  only what is committed counts, exactly as it was committed. The commit checked out
+  (decided), whatever branch or tag it is: the user chooses with Git, and the tool
+  knows no branch's name. The date of the latest commit is printed, so that an old
+  clone is noticed.
 - The master games are optional: without them, the main paths come from the user's
   games alone.
 - Without a cover, a plain title page.

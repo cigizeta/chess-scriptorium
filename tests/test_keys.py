@@ -1,9 +1,18 @@
 import chess
 import pytest
 
-from chess_scriptorium.keys import InvalidNoteName, key_from_note_name, key_of, note_name
+from chess_scriptorium.keys import (
+    START,
+    InvalidNoteName,
+    Key,
+    encoded,
+    key_from_note_name,
+    key_of,
+    note_name,
+)
 
-START = "rnbqkbnr-pppppppp-8-8-8-8-PPPPPPPP-RNBQKBNR_w_KQkq_-.md"
+KINGS = Key("4k3/8/8/8/8/8/8/4K3 w - -")
+KINGS_ENCODED = "grvtglzyf44c6obphaxtqlzyf42ewmzao4qc2ibn"
 
 
 def after(*moves: str) -> chess.Board:
@@ -13,10 +22,13 @@ def after(*moves: str) -> chess.Board:
     return board
 
 
+def named(text: str) -> str:
+    """The name of a note, had it this text for its FEN."""
+    return note_name(Key(text))
+
+
 def test_the_starting_position() -> None:
-    assert key_of(chess.Board()) == "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq -"
-    assert note_name(key_of(chess.Board())) == START
-    assert key_from_note_name(START) == key_of(chess.Board())
+    assert key_of(chess.Board()) == START
 
 
 def test_en_passant_only_when_a_pawn_can_capture() -> None:
@@ -41,33 +53,66 @@ def test_castling_rights_tell_positions_apart() -> None:
     assert key_of(moved) != key_of(still)
 
 
-def test_names_that_differ_only_in_capitals() -> None:
-    white = key_from_note_name("4k3-8-8-8-8-8-8-N3K3_w_-_-.md")
-    black = key_from_note_name("4k3-8-8-8-8-8-8-n3K3_w_-_-.md")
-    assert white != black
+def test_the_name_written_out() -> None:
+    # The programs that write notes must find the same one.
+    assert encoded(KINGS) == KINGS_ENCODED
+    assert note_name(KINGS) == f"{KINGS_ENCODED}.md"
+    assert key_from_note_name(f"{KINGS_ENCODED}.md") == KINGS
 
 
-def test_a_name_and_back() -> None:
-    key = key_of(after("e4", "a6", "e5", "d5"))
+@pytest.mark.parametrize("key", [START, KINGS, key_of(after("e4", "a6", "e5", "d5"))])
+def test_a_name_and_back(key: Key) -> None:
     assert key_from_note_name(note_name(key)) == key
+
+
+@pytest.mark.parametrize(
+    ("one", "other"),
+    [
+        ("4k3/8/8/8/8/8/8/N3K3 w - -", "4k3/8/8/8/8/8/8/n3K3 w - -"),
+        ("r3k2r/8/8/8/8/8/8/R3K2R w KQ -", "r3k2r/8/8/8/8/8/8/R3K2R w kq -"),
+    ],
+)
+def test_names_differ_also_without_capitals(one: str, other: str) -> None:
+    assert one.lower() == other.lower()
+    assert named(one).lower() != named(other).lower()
+    assert key_from_note_name(named(one)) == one
+    assert key_from_note_name(named(other)) == other
 
 
 @pytest.mark.parametrize(
     "name",
     [
         "README.md",
-        START.removesuffix(".md"),
-        START.replace("_-.md", "_-_0_1.md"),
+        ".md",
+        KINGS_ENCODED,
+        f"{KINGS_ENCODED}.txt",
+        f"{KINGS_ENCODED.upper()}.md",
+        f"{KINGS_ENCODED}=.md",
+        f"{encoded(START)}====.md",
+        # The same FEN, but with a last bit that should be 0.
+        f"{encoded(START)[:-1]}r.md",
+        # The names before Base32, and one of them in Base32.
+        "4k3-8-8-8-8-8-8-4K3_w_-_-.md",
+        named("4k3-8-8-8-8-8-8-4K3_w_-_-"),
+        named("not a position"),
+        # With the counters.
+        named(f"{KINGS} 0 1"),
         # Nine pawns on a rank.
-        START.replace("PPPPPPPP", "PPPPPPPPP"),
+        named(START.replace("PPPPPPPP", "PPPPPPPPP")),
         # No kings.
-        "8-8-8-8-8-8-8-8_w_-_-.md",
+        named("8/8/8/8/8/8/8/8 w - -"),
         # En passant with nobody to capture.
-        "rnbqkbnr-pppppppp-8-8-4P3-8-PPPP1PPP-RNBQKBNR_b_KQkq_e3.md",
+        named("rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3"),
         # A right to castle without its rook.
-        "4k3-8-8-8-8-8-8-4K3_w_K_-.md",
+        named("4k3/8/8/8/8/8/8/4K3 w K -"),
+        # Castling in another order.
+        named(START.replace("KQkq", "kqKQ")),
     ],
 )
 def test_invalid_names(name: str) -> None:
     with pytest.raises(InvalidNoteName):
         key_from_note_name(name)
+
+
+def test_the_last_letter_that_the_wrong_bit_changes() -> None:
+    assert encoded(START).endswith("q")
