@@ -1,17 +1,19 @@
 # TODO
 
-**Resume here (2026-12-30):** the design is settled (design.md), and the first step
-is written but never run on real notes. First the notes' new format
-(note-format-plan.md), then the first real table. Next:
+**Resume here (2026-12-30):** the first step works on real notes and games, and the
+notes are read in their new format. The design is in design.md. Next:
 
-1. The first step: a command that prints the table of contents as text, from the
-   real notes and games. It tests the hardest part before any page is made. Its
-   plan, first-step-plan.md, is approved; its steps 1 and 2 are done. Step 3 is
-   written, and the developer has yet to run its tests and mypy. The run on real
-   notes and games comes when the developer says so.
-   Aio64 has changed the notes' format, and the notes are converted: the FEN in
-   Base32 as the file's name, and in the header (`fen:`). The same change here is
-   written (note-format-plan.md), its tests and mypy yet to be run.
-2. The developer reads the table of contents, and the rules are adjusted.
-3. Then the pages: the PDF and the EPUB, and the website.
+1. The specification of the notes, `docs/note-format.md`: the names, the header, the
+   text, the moves in square brackets.
+2. The design of the pages: the points still open in design.md, one at a time, then
+   a plan. Proposed: the PDF first, then the EPUB, and the website last; the look
+   judged on a sample book of invented notes.
+3. The parser of the moves, then the pages.
 4. Publishing, only when the developer says so.
+
+Done: the command that prints the table of contents (first-step-plan.md), and the
+notes' new format (note-format-plan.md).
+
+To look at again when there are more notes: the order at a branch, equal titles made
+longer, and one line of play spread over several chapters, because the opening's name
+changes along it. Few notes were in the first real table, so it did not show them.

@@ -1,7 +1,7 @@
 # The first step -- Plan
 
-Status: approved (2026-12-30). Steps 1 and 2 done; step 3 written, its
-tests not run yet. Design: design.md.
+Status: done (2026-12-30). The tests and mypy pass, and the command was run on real
+notes and games. Design: design.md.
 
 One command prints the table of contents as text, from real notes and games.
 No page is made, and the text of the notes is not used: only their names, and their

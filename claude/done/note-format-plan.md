@@ -1,6 +1,6 @@
 # The notes' new format -- Plan
 
-Status: approved (2026-12-30). Steps 1 and 2 written; the tests and mypy not run yet.
+Status: done (2026-12-30). The tests and mypy pass, and the real notes are read.
 Design: design.md.
 
 Aio64 has changed the names and the header of the notes' files, and the notes are

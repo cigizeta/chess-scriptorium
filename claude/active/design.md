@@ -1,8 +1,8 @@
 # Chess Scriptorium -- Design
 
 Status: discussed and decided with the developer (2026-12-30), but for the last
-section. No code yet. Next: the first step, a command that prints the table of
-contents as text (first-step-plan.md).
+section. The first step is done: a command that prints the table of contents as text
+(first-step-plan.md). No page is made yet.
 
 ## What it is
 
