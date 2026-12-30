@@ -17,19 +17,21 @@ developer says so.
 
 ## The repositories
 
-- **`chess-notes`, private:** the notes and the book's settings. Each user sets one
-  up by hand, as for Aio64, and has a local clone. The tool is told where it is.
 - **`chess-scriptorium`, public:** this one, only the tool. Never a note, not even
   in finished pages; its tests use invented ones. Nothing of the developer's.
-- **`chess-zibaldone`, public:** the developer's finished book, only the pages, on
-  GitHub Pages, at `cigizeta.github.io/chess-zibaldone/`. Other users publish
-  theirs wherever they like.
+- **The notes' repository, private:** the notes and the book's settings. Each user
+  sets one up by hand, as for Aio64, names it as they like, and has a local clone.
+  The tool is told where it is, and never assumes a name. The developer's is
+  `chess-notes`.
+- **The finished book,** only the pages, wherever the user publishes it. The
+  developer's will be in `chess-zibaldone`, public, on GitHub Pages, at
+  `cigizeta.github.io/chess-zibaldone/`.
 
 ## What comes in
 
 ### The notes
 
-- `notes/<key>.md` in `chess-notes`. The key is the FEN without its two counters:
+- `notes/<key>.md` in the notes' repository. The key is the FEN without its two counters:
   pieces, side to move, castling, en passant. `/` is written `-`, and spaces `_`:
   `r1bqkbnr-pppp1ppp-2n5-4p3-2B1P3-5N2-PPPP1PPP-RNBQK2R_b_KQkq_-.md`. To read it:
   split on `_`, then `-` is `/` in the first field only.
@@ -59,7 +61,7 @@ developer says so.
 
 ### The book's settings
 
-In `chess-notes`, beside the notes: title, subtitle, author, language, cover,
+In the notes' repository, beside them: title, subtitle, author, language, cover,
 palette, the accounts whose games count, the introduction, the book's license.
 What is the author's own is there, never in the tool: the warning that the author
 is a club player is in the developer's introduction.

@@ -110,8 +110,9 @@ Read to compare, never written to from here:
 - `../fattorini`: its `docs/` is a book made with Quarto, whose look this one
   starts from.
 
-Never read `../chess-notes`: whatever is there is private. The tool reads it, run by the
-developer.
+Never read the repository of the notes, whatever its name (the developer's is
+`../chess-notes`): what is there is private. The tool reads it, run by the user, who says
+where it is: no name or path of it is ever written in the code.
 
 ## Licensing
 
