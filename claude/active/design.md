@@ -21,7 +21,7 @@ developer says so.
 
 - **`chess-scriptorium`, public:** this one, only the tool. Never a note, not even
   in finished pages; its tests use invented ones. Nothing of the developer's.
-- **The notes' repository, private:** the notes and the book's settings. Each user
+- **The notes' repository, private:** the notes, and nothing else. Each user
   sets one up by hand, names it as they like, and has a local clone.
   The tool is told where it is, and never assumes a name. The developer's is
   `chess-notes`.
@@ -62,10 +62,12 @@ developer says so.
 
 ### The book's settings
 
-In the notes' repository, beside them: title, subtitle, author, language, cover,
-palette, the accounts whose games count, the introduction, the book's license.
-What is the author's own is there, never in the tool: the warning that the author
-is a club player is in the developer's introduction.
+In `settings.toml`, in the clone of this repository, ignored by Git;
+`settings.example.toml` is committed, with placeholders. Where the notes and the
+master games are, the accounts whose games count and from which day; then title,
+subtitle, author, language, cover, palette, the introduction, the book's license.
+What is the author's own is there, never in what is committed: the warning that the
+author is a club player is in the developer's introduction.
 
 ### The games
 
@@ -98,7 +100,8 @@ is a club player is in the developer's introduction.
 
 Those whose position occurs in at least one finished game of the user's. Ongoing
 games play no part: they are never fetched, and nothing is held back because of
-them. Whatever is left out is said only in the terminal, never in the book.
+them. A setting, `finished_since`, leaves out the games that ended before a day: for
+the main paths and the order too, as if they had not been played. Whatever is left out is said only in the terminal, never in the book.
 
 ## The main path to a position
 
@@ -195,10 +198,10 @@ Quarto, starting from Fattorini's `docs/`, its design settled there point by poi
   two notes, the most played is shown.
 - The FEN in small type under the board, to be copied.
 - The starting position is titled "The starting position".
-- The settings in one file, `book.toml`.
 - In the clone, the notes are read through Git, not from the files on disk:
-  Windows ignores case in file names, and `N` and `n` are different pieces. The
-  branch `main`, with an option for another one. The date of the latest commit is
+  Windows ignores case in file names, and `N` and `n` are different pieces. Only
+  the branch `main` (decided): notes written on another one enter the book when
+  the user merges them there. The date of the latest commit is
   printed, so that an old clone is noticed.
 - The master games are optional: without them, the main paths come from the user's
   games alone.

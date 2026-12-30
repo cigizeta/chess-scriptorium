@@ -15,7 +15,8 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlencode
 
-from chess_scriptorium.notes import Accounts
+from chess_scriptorium.own_games import CHESSCOM_SUFFIX, LICHESS_SUFFIX
+from chess_scriptorium.settings import Accounts
 
 Fetch = Callable[[str], bytes]
 """Gives what is at an address, or raises DownloadError."""
@@ -36,7 +37,11 @@ class DownloadError(Exception):
 
 
 def fetch(url: str) -> bytes:
-    request = urllib.request.Request(url, headers={"User-Agent": "chess-scriptorium"})
+    headers = {"User-Agent": "chess-scriptorium"}
+    if url.startswith(LICHESS):
+        # Otherwise it sends PGN.
+        headers["Accept"] = "application/x-ndjson"
+    request = urllib.request.Request(url, headers=headers)
     site = request.host
     try:
         with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as response:
@@ -73,20 +78,18 @@ def _lichess(name: str, folder: Path, now: datetime, get: Fetch) -> list[Path]:
         return get(f"{LICHESS}/{name}?{urlencode(query, safe=',')}")
 
     settled = folder / "settled"
-    reached = max((int(path.stem) for path in settled.glob("*.pgn")), default=None)
+    recent = folder / f"recent{LICHESS_SUFFIX}"
+    correspondence = folder / f"correspondence{LICHESS_SUFFIX}"
+    reached = max((int(path.stem) for path in settled.glob(f"*{LICHESS_SUFFIX}")), default=None)
     limit = _milliseconds(now - SETTLED_AFTER)
     # A new file only when it has at least a day of games, or there would be too many.
     if reached is None or limit - reached >= _span(SETTLED_AFTER):
         since = {} if reached is None else {"since": reached + 1}
-        _write(settled / f"{limit}.pgn", games(LIVE, until=limit, **since))
+        _write(settled / f"{limit}{LICHESS_SUFFIX}", games(LIVE, until=limit, **since))
         reached = limit
-    _write(folder / "recent.pgn", games(LIVE, since=reached + 1))
-    _write(folder / "correspondence.pgn", games("correspondence"))
-    return [
-        *sorted(settled.glob("*.pgn")),
-        folder / "recent.pgn",
-        folder / "correspondence.pgn",
-    ]
+    _write(recent, games(LIVE, since=reached + 1))
+    _write(correspondence, games("correspondence"))
+    return [*sorted(settled.glob(f"*{LICHESS_SUFFIX}")), recent, correspondence]
 
 
 def _chesscom(name: str, folder: Path, get: Fetch) -> list[Path]:
@@ -95,13 +98,13 @@ def _chesscom(name: str, folder: Path, get: Fetch) -> list[Path]:
     The last two we have are asked for again: they may have been incomplete, since
     the site's own pages can be a day late.
     """
-    kept = sorted(path.stem for path in folder.glob("*.pgn"))
+    kept = sorted(path.stem for path in folder.glob(f"*{CHESSCOM_SUFFIX}"))
     complete = set(kept[:-2])
     for year, month in _months(get(f"{CHESSCOM}/{name}/games/archives")):
         if f"{year}-{month}" not in complete:
-            content = get(f"{CHESSCOM}/{name}/games/{year}/{month}/pgn")
-            _write(folder / f"{year}-{month}.pgn", content)
-    return sorted(folder.glob("*.pgn"))
+            content = get(f"{CHESSCOM}/{name}/games/{year}/{month}")
+            _write(folder / f"{year}-{month}{CHESSCOM_SUFFIX}", content)
+    return sorted(folder.glob(f"*{CHESSCOM_SUFFIX}"))
 
 
 def _months(content: bytes) -> list[tuple[str, str]]:

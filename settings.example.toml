@@ -1,0 +1,17 @@
+# Copy this file to settings.toml, which Git ignores, and write your own values there.
+# Paths start from this folder, and are written with "/", on Windows too.
+
+[notes]
+# The clone of the repository with your notes.
+repository = "../your-notes"
+
+[games]
+# The accounts whose finished games count. At least one.
+lichess = ["your-name"]
+chesscom = ["your-name"]
+# Optional: games that ended before this day (UTC) do not count.
+# finished_since = 2020-01-31
+
+[masters]
+# Optional: any PGN files, for the most common path to each position.
+files = []

@@ -8,7 +8,7 @@ No page is made, and the text of the notes is not read: only their names.
 
 ## The command
 
-    python chess-scriptorium.py toc <notes repository> [--masters <file.pgn>]...
+    python chess-scriptorium.py toc
 
 It downloads the user's new games, counts the master games if their files have
 changed, and prints:
@@ -18,18 +18,18 @@ changed, and prints:
 - on the standard error, the date of the notes' latest commit, and the notes left
   out because their position is in no finished game.
 
-Without `--masters`, the paths come from the user's games alone. `--branch` reads
-another branch than `main`.
+Without master games, the paths come from the user's alone. Only the branch `main`
+of the notes' repository is read.
 
 ## What it reads
 
 - **The notes' names,** through Git (`git ls-tree`), never from the files on disk.
   A name that is not a valid key stops the tool.
-- **The accounts,** from `book.toml` in the notes' repository, also through Git:
-
-      [accounts]
-      lichess = ["name"]
-      chesscom = ["name"]
+- **The settings,** from `settings.toml`, in this folder and ignored by Git: where the
+  notes and the master games are, the accounts, and optionally `finished_since`:
+  games that ended before that day (UTC) do not count. `settings.example.toml` is
+  committed, with placeholders. Because of `finished_since` the games are downloaded as JSON, since Lichess's PGN says only when they began. On
+  Lichess the end is the last move: a later resignation does not show.
 
 - **The user's games,** whole, kept in `data/`. Variants and other starting
   positions are skipped. Any failed download stops the tool. A correspondence game
@@ -73,8 +73,10 @@ license checked and pinned at the start; downloads use the standard library.
 
 - `keys.py`: a position's key, from a board and from a note's name.
 - `openings.py`: the names by position, and each heading's ECO code.
-- `notes.py`: the notes' names and the settings, through Git.
-- `download.py`: the user's games.
+- `settings.py`: the settings.
+- `notes.py`: the notes' names, through Git.
+- `download.py`: the user's games, as the sites send them.
+- `own_games.py`: those that count, from the files downloaded.
 - `counts.py`: how many games played each move, from PGN, and the file that keeps
   the master games' ones.
 - `paths.py`: the main paths, as a tree.

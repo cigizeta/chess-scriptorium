@@ -13,22 +13,23 @@ source .venv/Scripts/activate
 pip install -r requirements.txt
 ```
 
-The notes are in a Git repository of your own, in the folder `notes/`. Beside that folder, a
-file `book.toml` says whose finished games count:
+The notes are in a Git repository of your own, in the folder `notes/` of the branch `main`.
+Clone it on your computer.
 
-```toml
-[accounts]
-lichess = ["your-name"]
-chesscom = ["your-name"]
-```
-
-Commit both to the branch `main`, then:
+Copy the example of the settings, and write yours in the copy, which Git ignores: where the
+notes are, the accounts whose games count, and, if you like, some collections of master games.
 
 ```bash
-python chess-scriptorium.py toc ../your-notes --masters master-games.pgn
+cp settings.example.toml settings.toml
 ```
 
-`--masters` is optional, and may be repeated: any collection of games, which gives the most
-common path to each position. It is counted once, and this may take long.
+Then:
 
-A note is in the book when its position occurs in one of your finished games.
+```bash
+python chess-scriptorium.py toc
+```
+
+The master games give the most common path to each position. They are counted once, and this
+may take long.
+
+A note is in the book when its position occurs in one of your finished games that count.

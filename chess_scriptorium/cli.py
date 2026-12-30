@@ -19,12 +19,15 @@ from chess_scriptorium.counts import (
     save,
 )
 from chess_scriptorium.download import DownloadError, download
-from chess_scriptorium.keys import InvalidNoteName, note_name
+from chess_scriptorium.keys import InvalidNoteName, Key, note_name
 from chess_scriptorium.notes import NotesError, NotesRepository
 from chess_scriptorium.openings import Line, Openings, index, read_lines
+from chess_scriptorium.own_games import UnknownFormat, read_own
 from chess_scriptorium.paths import main_paths, positions
+from chess_scriptorium.settings import Settings, SettingsError, read_settings
 
-DATA = Path(__file__).resolve().parent.parent / "data"
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
 
 
 def main(arguments: Sequence[str] | None = None) -> int:
@@ -32,53 +35,52 @@ def main(arguments: Sequence[str] | None = None) -> int:
         prog="chess-scriptorium.py", description="Turns notes on chess positions into a book."
     )
     commands = parser.add_subparsers(dest="command", required=True)
-    toc = commands.add_parser("toc", help="print the table of contents")
-    toc.add_argument("repository", type=Path, help="the clone of the notes' repository")
-    toc.add_argument(
-        "--masters",
-        type=Path,
-        action="append",
-        default=[],
-        metavar="FILE.pgn",
-        help="master games, for the main paths; may be repeated",
-    )
-    toc.add_argument("--branch", default="main", help="the notes' branch (default: main)")
-    options = parser.parse_args(arguments)
+    commands.add_parser("toc", help="print the table of contents")
+    parser.parse_args(arguments)
     # Windows would use another encoding when the output goes to a file.
     for stream in (sys.stdout, sys.stderr):
         if isinstance(stream, io.TextIOWrapper):
             stream.reconfigure(encoding="utf-8")
     try:
-        print_contents(NotesRepository(options.repository, options.branch), options.masters)
-    except (NotesError, InvalidNoteName, DownloadError, UnreadableGame, OSError) as error:
+        print_contents(read_settings(ROOT))
+    except (
+        SettingsError,
+        NotesError,
+        InvalidNoteName,
+        DownloadError,
+        UnknownFormat,
+        UnreadableGame,
+        OSError,
+    ) as error:
         _say(f"Stopped. {error}")
         return 1
     return 0
 
 
-def print_contents(repository: NotesRepository, masters: Sequence[Path]) -> None:
-    for path in masters:
-        if not path.is_file():
-            raise FileNotFoundError(f"No such file: {path}")
+def print_contents(settings: Settings) -> None:
+    if not all(path.is_file() for path in settings.masters):
+        raise SettingsError("A file of master games named in the settings does not exist")
+    repository = NotesRepository(settings.notes)
     keys = repository.keys()
-    accounts = repository.accounts()
-    _say(f"{len(keys)} notes. The latest commit is of {repository.date()}.")
+    _say(f"{len(keys)} notes. The latest commit is of {repository.latest_commit()}.")
 
     _say("Downloading the new games...")
-    own = count_whole(read_files(download(accounts, DATA / "games", datetime.now(UTC))))
+    files = download(settings.accounts, DATA / "games", datetime.now(UTC))
+    own = count_whole(read_own(files, settings.finished_since))
 
     lines = read_lines()
     openings = index(lines)
-    master_counts = _count_masters(masters, lines, openings)
+    masters = _count_masters(settings.masters, lines, openings)
 
-    played = positions(own)
+    # Without games, not even the starting position was played.
+    played = positions(own) if own else frozenset[Key]()
     published = [key for key in keys if key in played]
-    sys.stdout.write(render(build(main_paths(published, master_counts, own), openings)))
+    sys.stdout.write(render(build(main_paths(published, masters, own), openings)))
     sys.stdout.flush()
 
     left_out = sorted(note_name(key) for key in keys if key not in played)
     if left_out:
-        _say(f"\nLeft out, being in no finished game: {len(left_out)}")
+        _say(f"\nLeft out, being in no finished game that counts: {len(left_out)}")
         for name in left_out:
             _say(f"  {name}")
 

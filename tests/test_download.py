@@ -8,7 +8,7 @@ from urllib.parse import parse_qs, urlsplit
 import pytest
 
 from chess_scriptorium.download import DownloadError, download
-from chess_scriptorium.notes import Accounts
+from chess_scriptorium.settings import Accounts
 
 NOW = datetime(2020, 6, 15, 12, tzinfo=UTC)
 DAY = timedelta(days=1)
@@ -45,7 +45,7 @@ class Site:
         return found
 
     def fetched_months(self) -> list[str]:
-        return [url.split("/games/")[1].removesuffix("/pgn") for url in self.asked[1:]]
+        return [url.split("/games/")[1] for url in self.asked[1:]]
 
 
 def test_lichess_the_first_time(tmp_path: Path) -> None:
@@ -57,7 +57,11 @@ def test_lichess_the_first_time(tmp_path: Path) -> None:
         ("classical", limit + 1, None),
         ("correspondence", None, None),
     ]
-    assert [file.name for file in files] == [f"{limit}.pgn", "recent.pgn", "correspondence.pgn"]
+    assert [file.name for file in files] == [
+        f"{limit}.ndjson",
+        "recent.ndjson",
+        "correspondence.ndjson",
+    ]
     assert all(file.is_file() for file in files)
 
 
@@ -87,7 +91,7 @@ def test_chesscom_asks_again_for_the_last_two_months(tmp_path: Path) -> None:
     first = Site("2020/01", "2020/02", "2020/03")
     files = download(CHESSCOM, tmp_path, NOW, first.get)
     assert first.fetched_months() == ["2020/01", "2020/02", "2020/03"]
-    assert [file.name for file in files] == ["2020-01.pgn", "2020-02.pgn", "2020-03.pgn"]
+    assert [file.name for file in files] == ["2020-01.json", "2020-02.json", "2020-03.json"]
     second = Site("2020/01", "2020/02", "2020/03", "2020/06")
     files = download(CHESSCOM, tmp_path, NOW, second.get)
     assert second.fetched_months() == ["2020/02", "2020/03", "2020/06"]
@@ -101,7 +105,7 @@ def test_a_failure_stops_everything(tmp_path: Path) -> None:
     for accounts in (LICHESS, CHESSCOM):
         with pytest.raises(DownloadError):
             download(accounts, tmp_path, NOW, fail)
-    assert not list(tmp_path.rglob("*.pgn"))
+    assert not [path for path in tmp_path.rglob("*") if path.is_file()]
 
 
 @pytest.mark.parametrize("answer", [b"not json", b"{}", b"[]", b'{"archives": ["elsewhere"]}'])
