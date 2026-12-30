@@ -19,7 +19,7 @@ from chess_scriptorium.counts import (
     save,
 )
 from chess_scriptorium.download import DownloadError, download
-from chess_scriptorium.keys import InvalidNoteName, Key
+from chess_scriptorium.keys import Key
 from chess_scriptorium.notes import NotesError, NotesRepository
 from chess_scriptorium.openings import Line, Openings, index, read_lines
 from chess_scriptorium.own_games import UnknownFormat, read_own
@@ -46,7 +46,6 @@ def main(arguments: Sequence[str] | None = None) -> int:
     except (
         SettingsError,
         NotesError,
-        InvalidNoteName,
         DownloadError,
         UnknownFormat,
         UnreadableGame,
@@ -61,7 +60,7 @@ def print_contents(settings: Settings) -> None:
     if not all(path.is_file() for path in settings.masters):
         raise SettingsError("A file of master games named in the settings does not exist")
     repository = NotesRepository(settings.notes)
-    keys = repository.keys()
+    keys = [note.key for note in repository.notes()]
     _say(f"{len(keys)} notes. The latest commit is of {repository.latest_commit()}.")
 
     _say("Downloading the new games...")

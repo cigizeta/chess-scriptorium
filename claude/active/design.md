@@ -60,7 +60,9 @@ developer says so.
 - The parser follows the specification, whatever program wrote the note, and stops
   with the file's name at a line it cannot read.
 - Printed with move numbers, which nobody types, and without the semicolons:
-  `1.e4 e5 2.Nf3 (2.f4 exf4) 2...Nc6`.
+  `1.e4 e5 2.Nf3 (2.f4 exf4) 2...Nc6`. Without the square brackets too: the line is in
+  bold, its variations in normal type. It stays inside the sentence where it was
+  typed. Pieces are letters, not figures.
 
 ### The book's settings
 
@@ -149,12 +151,27 @@ The paths form a tree, and each gives its position:
    main path: "Italian Game, after 3. Bc4", "French Defense: Exchange Variation,
    after 3...exd5". If two are equal, both show their last two moves, "after 4. c3
    d6", or more, until they differ. Never recorded.
-2. **The board,** from the FEN.
+2. **The board,** from the FEN, always with White at the bottom. Proposed: a small
+   white or black square beside it, at that side's edge, says who is to move.
+   Under it, neither the FEN nor a link to analyze the position elsewhere. At most,
+   on the website, a button that copies the FEN: to be decided with the website.
 3. **The text.**
 4. **The links,** "Reached from" and "Leads to", with the moves between: only moves
    played in the user's finished games, to the nearest notes, through positions
    without one, stopping at the first that has it. They show the transpositions,
-   since the table of contents puts each note in one place only.
+   since the table of contents puts each note in one place only. They are there from
+   the first version; if several ways join the same two notes, the most played is
+   shown.
+
+## The order of the book
+
+1. The title page: title, subtitle, author, with the user's cover if there is one.
+2. The contents: the introduction, the starting position, the chapters, the credits.
+3. The introduction, the user's, in Markdown, unlike the notes: a file named in the
+   settings, never in this repository. Then the tool's disclaimer, which is there also
+   without an introduction.
+4. The notes.
+5. The credits, by the tool, with the book's license.
 
 The tool adds a disclaimer after the user's introduction: titles and move numbers
 follow the most common path to each position, and there may be others.
@@ -174,7 +191,18 @@ Quarto, starting from Fattorini's `docs/`, its design settled there point by poi
 
 - Two profiles over the same pages: the website; the PDF and the EPUB.
 - **The PDF** by Typst, never LaTeX: 17 x 24 cm, text at 12 pt, chapter titles in a
-  closed box. Its contents show chapters, sections and subsections.
+  closed box. It is made first, and its look judged on a sample book of invented
+  notes, committed.
+- **The PDF is for the screen,** not to be printed: each note starts on a page of its
+  own, and so does each heading. A page is a heading's or a note's, never both.
+- **The contents, level by level,** in the PDF and the EPUB: the book's table of contents
+  lists the chapters only. A chapter's page lists its own notes, then its sections; a
+  section's page its own notes, then its subsections; a subsection's page its notes.
+  Every entry is a link. Each heading's page comes just before what it lists. The
+  starting position, before every chapter, is in the book's table of contents.
+- **The way back up:** at the top of every page a small trail of links, "Contents ›
+  Ruy Lopez › Bird Variation", as on the website.
+- Proposed: the PDF's bookmarks and the EPUB's own menu show the whole tree.
 - **The website:** light only; no search, no menu, no sidebar; one layout at every
   width; a fixed bar with the name, leading home. The homepage has the
   introduction, then the whole table of contents. Above a note, a small trail:
@@ -196,9 +224,6 @@ Quarto, starting from Fattorini's `docs/`, its design settled there point by poi
 
 ## Proposed, not settled
 
-- The links between notes are in the first version. If several ways join the same
-  two notes, the most played is shown.
-- The FEN in small type under the board, to be copied.
 - The starting position is titled "The starting position".
 - In the clone, the notes are read through Git, not from the files on disk:
   only what is committed counts, exactly as it was committed. The commit checked out

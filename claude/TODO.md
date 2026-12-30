@@ -3,12 +3,13 @@
 **Resume here (2026-12-30):** the first step works on real notes and games, and the
 notes are read in their new format. The design is in design.md. Next:
 
-1. The specification of the notes, `docs/note-format.md`: a draft is written, for the
-   developer to read.
-2. The design of the pages: the points still open in design.md, one at a time, then
-   a plan. Proposed: the PDF first, then the EPUB, and the website last; the look
-   judged on a sample book of invented notes.
-3. The parser of the moves, then the pages.
+1. The specification of the notes, `docs/note-format.md`: written, for the developer
+   to read.
+2. The PDF, on a sample book of invented notes: its plan, pdf-plan.md, is
+   approved. It begins with the parser of the moves.
+3. Then the EPUB, and the website last (proposed). Fattorini's `docs/` and `bin/site`
+   have the working setup of all three. With the parser, a note without text
+   stops the tool too (decided; the specification says so, the code not yet).
 4. Publishing, only when the developer says so.
 
 Done: the command that prints the table of contents (first-step-plan.md), and the

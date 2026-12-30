@@ -85,6 +85,8 @@ The text is plain, not Markdown: every character is printed as it is typed, and 
 breaks are kept. Only square brackets have a meaning: they hold moves. So they
 cannot be used for anything else.
 
+A note has some text: one with only blank lines after the header is an error.
+
 ## The moves
 
 `[e4 e5; Nf3 Nc6;]` is a line of moves. It starts from the note's position, which says

@@ -8,7 +8,8 @@ import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 
-from chess_scriptorium.keys import Key, key_from_note_name
+from chess_scriptorium.keys import InvalidNoteName, Key, board_of, key_from_note_name
+from chess_scriptorium.moves import Part, WrongMoves, read_text
 
 FOLDER = "notes"
 
@@ -20,10 +21,26 @@ class NotesError(Exception):
     """The notes' repository is not as expected."""
 
 
+class WrongNote(ValueError):
+    """A note's file that is not in the format."""
+
+
+@dataclass(frozen=True)
+class Note:
+    key: Key
+    text: tuple[Part, ...]
+
+
 @dataclass(frozen=True)
 class _File:
     name: str
     object_id: str
+
+
+@dataclass(frozen=True)
+class _NoteFile:
+    key: Key
+    file: _File
 
 
 @dataclass(frozen=True)
@@ -33,14 +50,29 @@ class NotesRepository:
 
     path: Path
 
-    def keys(self) -> list[Key]:
-        """Of all the notes. Whatever is not a note, or not in the format, is an error:
-        skipped, it would never be noticed."""
-        files = self._files()
-        keys = [key_from_note_name(file.name) for file in files]
-        for file, key, content in zip(files, keys, self._contents(files), strict=True):
-            _check(file.name, key, content)
-        return keys
+    def notes(self) -> list[Note]:
+        """All of them. Whatever is not a note, or not in the format, is an error:
+        skipped, it would never be noticed. The error lists all that is wrong, so that
+        it can be put right at once."""
+        found: list[_NoteFile] = []
+        wrong: list[str] = []
+        for file in self._files():
+            try:
+                found.append(_NoteFile(key_from_note_name(file.name), file))
+            except InvalidNoteName as error:
+                wrong.append(f"  {error}")
+        notes: list[Note] = []
+        contents = self._contents([note.file for note in found])
+        for note, content in zip(found, contents, strict=True):
+            try:
+                notes.append(read_note(note.key, content))
+            except WrongNote as error:
+                # The whole FEN, counters too, to be pasted into other programs.
+                fen = board_of(note.key).fen(en_passant="legal")
+                wrong.append(f"  {fen}\n    {error}\n    {FOLDER}/{note.file.name}")
+        if wrong:
+            raise NotesError("\n".join([f"Wrong, among the notes: {len(wrong)}", *wrong]))
+        return notes
 
     def latest_commit(self) -> str:
         """Its day, so that an old clone is noticed."""
@@ -89,20 +121,32 @@ class NotesRepository:
         return done.stdout
 
 
-def _check(name: str, key: Key, content: bytes) -> None:
+def read_note(key: Key, content: bytes) -> Note:
+    """The key is the one in the file's name."""
     try:
         text = content.decode("utf-8")
     except UnicodeDecodeError as error:
-        raise NotesError(f"Not UTF-8: {name}") from error
+        raise WrongNote("not UTF-8") from error
     if "\r" in text:
-        raise NotesError(f"Lines that do not end with a line feed alone: {name}")
+        raise WrongNote("lines that do not end with a line feed alone")
     lines = text.split("\n")
     if lines[0] != FENCE or FENCE not in lines[1:]:
-        raise NotesError(f'No header between two lines "{FENCE}": {name}')
-    header = lines[1 : lines.index(FENCE, 1)]
+        raise WrongNote(f'no header between two lines "{FENCE}"')
+    end = lines.index(FENCE, 1)
+    header = lines[1:end]
     # An indented one belongs to another field.
     fens = [line for line in header if line.startswith(FEN_FIELD)]
     if len(fens) != 1:
-        raise NotesError(f'{len(fens)} lines "{FEN_FIELD}" in the header, not one: {name}')
+        raise WrongNote(f'{len(fens)} lines "{FEN_FIELD}" in the header, not one')
     if fens[0] != f"{FEN_FIELD} {key}":
-        raise NotesError(f'The header\'s "{FEN_FIELD}" is not the FEN in the name, {key}: {name}')
+        raise WrongNote(f'the header\'s "{FEN_FIELD}" is not the FEN in the name')
+    written = [number for number, line in enumerate(lines) if number > end and line.strip()]
+    if not written:
+        raise WrongNote("no text")
+    first = written[0]
+    body = "\n".join(lines[first : written[-1] + 1])
+    try:
+        return Note(key, read_text(body, board_of(key)))
+    except WrongMoves as error:
+        line = first + body.count("\n", 0, error.start) + 1
+        raise WrongNote(f"line {line}: {error.reason}") from error
