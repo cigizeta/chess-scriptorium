@@ -1,127 +1,66 @@
-"""The table of contents: headings, their order, and the notes' titles."""
+"""The table of contents: the letters, the openings and their variations, each with its codes
+as other books have the pages."""
 
-from collections import Counter
-from collections.abc import Iterator, Sequence
+from collections.abc import Sequence
 from dataclasses import dataclass
 
-from chess_scriptorium.keys import Key
-from chess_scriptorium.openings import Heading, Openings, heading_of
-from chess_scriptorium.paths import MainPath
-
-START_TITLE = "The starting position"
+from chess_scriptorium.openings import split_name
+from chess_scriptorium.tables import Code
 
 
 @dataclass(frozen=True)
-class Entry:
-    key: Key
-    title: str
-
-
-@dataclass(frozen=True)
-class Division:
-    """A chapter, a section or a subsection."""
-
-    title: str
-    entries: tuple[Entry, ...]
-    """The notes whose name goes no deeper: they come before the divisions."""
-    divisions: tuple["Division", ...]
-
-
-@dataclass(frozen=True)
-class Contents:
-    start: Entry | None
-    """The note on the starting position, before every chapter."""
-    chapters: tuple[Division, ...]
-
-
-@dataclass(frozen=True)
-class _Named:
-    path: MainPath
+class Variation:
     name: str
+    codes: tuple[str, ...]
 
 
-def build(paths: Sequence[MainPath], openings: Openings) -> Contents:
-    """The paths are in the book's order, kept under each heading."""
-    start = next((Entry(path.key, START_TITLE) for path in paths if not path.moves), None)
-    named = [_Named(path, _name(path, openings)) for path in paths if path.moves]
-    titles = _titles(named)
-    notes: dict[Heading, list[Entry]] = {}
-    for note, title in zip(named, titles, strict=True):
-        notes.setdefault(heading_of(note.name), []).append(Entry(note.path.key, title))
-    return Contents(start, _divisions((), notes, openings))
+@dataclass(frozen=True)
+class Opening:
+    name: str
+    codes: tuple[str, ...]
+    """Of its games that are in none of its variations: often there are none, and it is only
+    the heading of its variations."""
+    variations: tuple[Variation, ...]
 
 
-def _name(path: MainPath, openings: Openings) -> str:
-    """The name of the path's last position that has one. Every first move has."""
-    return next(
-        openings.names[edge.target]
-        for edge in reversed(path.moves)
-        if edge.target in openings.names
-    )
+@dataclass(frozen=True)
+class Volume:
+    letter: str
+    openings: tuple[Opening, ...]
 
 
-def _divisions(
-    above: Heading, notes: dict[Heading, list[Entry]], openings: Openings
-) -> tuple[Division, ...]:
-    depth = len(above) + 1
-    below = {heading[:depth] for heading in notes if len(heading) >= depth and heading[: depth - 1] == above}
+def make_contents(codes: Sequence[Code]) -> tuple[Volume, ...]:
+    """A name has all the codes of its games, so every table is here. One with codes under
+    several letters is under each of them."""
+    # By letter, opening and variation; None for the opening alone.
+    found: dict[str, dict[str, dict[str | None, list[str]]]] = {}
+    for code in codes:
+        for name in code.openings:
+            opening, variation = split_name(name)
+            names = found.setdefault(code.name[0], {}).setdefault(opening, {})
+            place = names.setdefault(variation, [])
+            # Several lines of the list can have the same variation.
+            if code.name not in place:
+                place.append(code.name)
     return tuple(
-        Division(
-            heading[-1], tuple(notes.get(heading, [])), _divisions(heading, notes, openings)
-        )
-        for heading in sorted(below, key=lambda heading: openings.ranks[heading])
+        Volume(letter, tuple(_opening(name, openings[name]) for name in _in_order(openings)))
+        for letter, openings in found.items()
     )
 
 
-def _titles(notes: Sequence[_Named]) -> list[str]:
-    """Each shows its last move, or as many as it takes to have no equal."""
-    shown = [1] * len(notes)
-    while True:
-        titles = [_title(note, count) for note, count in zip(notes, shown, strict=True)]
-        times = Counter(titles)
-        if len(times) == len(titles):
-            return titles
-        # Equal titles end with the same moves at the same numbers, and different
-        # paths differ somewhere before: there is always another move to show.
-        shown = [
-            count + 1 if times[title] > 1 else count
-            for title, count in zip(titles, shown, strict=True)
-        ]
+def _in_order(openings: dict[str, dict[str | None, list[str]]]) -> list[str]:
+    """By their first codes, then by name."""
+    return sorted(openings, key=lambda name: (min(min(openings[name].values())), name))
 
 
-def _title(note: _Named, count: int) -> str:
-    return f"{note.name}, after {last_moves(note.path, count)}"
-
-
-def last_moves(path: MainPath, count: int) -> str:
-    """"3. Bc4", "3...exd5", "4. c3 d6", "3...exd5 4. Bd3"."""
-    first = max(len(path.moves) - count, 0)
-    words: list[str] = []
-    for ply in range(first, len(path.moves)):
-        san = path.moves[ply].san
-        number = ply // 2 + 1
-        if ply % 2 == 0:
-            words.append(f"{number}. {san}")
-        elif ply == first:
-            words.append(f"{number}...{san}")
-        else:
-            words.append(san)
-    return " ".join(words)
-
-
-def render(contents: Contents) -> str:
-    """As text: headings indented by their depth, notes after a hyphen."""
-    lines = [f"- {contents.start.title}"] if contents.start else []
-    for chapter in contents.chapters:
-        if lines:
-            lines.append("")
-        lines.extend(_render(chapter, 0))
-    return "".join(f"{line}\n" for line in lines)
-
-
-def _render(division: Division, depth: int) -> Iterator[str]:
-    yield "  " * depth + division.title
-    for entry in division.entries:
-        yield "  " * (depth + 1) + f"- {entry.title}"
-    for inner in division.divisions:
-        yield from _render(inner, depth + 1)
+def _opening(name: str, found: dict[str | None, list[str]]) -> Opening:
+    variations = [
+        Variation(variation, tuple(codes))
+        for variation, codes in found.items()
+        if variation is not None
+    ]
+    return Opening(
+        name,
+        tuple(found.get(None, [])),
+        tuple(sorted(variations, key=lambda one: (one.codes, one.name))),
+    )

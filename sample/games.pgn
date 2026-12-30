@@ -1,29 +1,60 @@
-[Event "Invented 1"]
-[Result "*"]
+[Event "The first of two in the same row"]
+[Result "1/2-1/2"]
+[Termination "agreement"]
 
-1. e4 e6 2. d4 d5 3. exd5 exd5 4. Nf3 Nf6 5. Bd3 Bd6 *
+1. e4 e6 2. d4 d5 3. exd5 exd5 4. Nf3 Nf6 5. Bd3 Bd6 6. O-O O-O 7. h3 h6
+8. Re1 c6 9. c3 Nbd7 10. Nbd2 Qc7 11. Nf1 Re8 12. Rxe8+ Nxe8 13. Qc2 Nf8
+14. Be3 Be6 15. Re1 Rd8 1/2-1/2
 
-[Event "Invented 2"]
-[Result "*"]
+[Event "The same row, with a note only on the position before the last"]
+[Result "1-0"]
+[Termination "timeout"]
 
-1. e4 e6 2. d4 d5 3. exd5 exd5 4. Nf3 Nf6 5. Bg5 Bd6 *
+1. e4 e6 2. d4 d5 3. exd5 exd5 4. Nf3 Nf6 5. Bd3 Bd6 6. O-O O-O 7. h3 h6
+8. Re1 c6 9. c3 Nbd7 10. Nbd2 Qc7 11. Nf1 Re8 12. Rxe8+ Nxe8 13. Be3 1-0
 
-[Event "Invented 3"]
-[Result "*"]
+[Event "Another row of the same table"]
+[Result "0-1"]
+[Termination "resignation"]
 
-1. e4 e6 2. d4 d5 3. e5 c5 *
+1. e4 e6 2. d4 d5 3. exd5 exd5 4. Nf3 Nf6 5. Bg5 Bd6 6. Be2 O-O 7. O-O h6
+8. Bh4 c6 9. Nbd2 Nbd7 10. c3 Qc7 11. Re1 Re8 12. h3 Nf8 13. Qc2 Ng6 0-1
 
-[Event "Invented 4"]
-[Result "*"]
+[Event "By another order of moves"]
+[Result "0-1"]
+[Termination "abandonment"]
 
-1. c4 e5 2. Nc3 Nf6 3. Nf3 Nc6 *
+1. d4 e6 2. e4 d5 3. exd5 exd5 4. Bd3 Nf6 5. Ne2 Bd6 6. O-O O-O 7. Bg5 h6
+8. Bh4 c6 9. Nd2 Be6 10. c3 Nbd7 11. Qc2 Qc7 12. Bg3 Bxg3 13. Nxg3 Rfe8 0-1
 
-[Event "Invented 5"]
-[Result "*"]
+[Event "Black is to move in its notes"]
+[Result "1-0"]
+[Termination "resignation"]
 
-1. c4 e5 2. Nc3 Nf6 3. Nf3 Nc6 *
+1. e4 e6 2. d4 d5 3. e5 c5 4. c3 Nc6 5. Nf3 Qb6 6. Be2 cxd4 7. cxd4 Nge7
+8. O-O Nf5 9. Nc3 Be7 10. Bd3 O-O 11. Bxf5 exf5 12. h3 Be6 13. b3 1-0
 
-[Event "Invented 6"]
-[Result "*"]
+[Event "Four knights, one way"]
+[Result "1-0"]
+[Termination "timeout"]
 
-1. c4 e5 2. Nc3 Nc6 3. Nf3 Nf6 *
+1. c4 e5 2. Nc3 Nf6 3. Nf3 Nc6 4. d3 Bb4 5. Bd2 O-O 6. e3 Re8 7. Be2 d6
+8. O-O a6 9. a3 Bxc3 10. Bxc3 Bf5 11. Qc2 h6 12. b4 Qd7 13. Rfd1 Rad8 1-0
+
+[Event "Four knights, the other way"]
+[Result "0-1"]
+[Termination "resignation"]
+
+1. c4 e5 2. Nc3 Nc6 3. Nf3 Nf6 4. e3 Bb4 5. Qc2 O-O 6. d3 d6 7. Be2 a6
+8. O-O Bxc3 9. Qxc3 Qe7 10. b3 Re8 11. Bb2 h6 12. Rfd1 Bd7 13. a3 Rad8 0-1
+
+[Event "Another code, and nobody says how it ended"]
+[Result "1-0"]
+
+1. e4 e6 2. d4 d5 3. Nc3 Bb4 4. Bd3 dxe4 5. Bxe4 Nf6 6. Bf3 O-O 7. Nge2 Nbd7
+8. O-O e5 9. a3 Bxc3 10. Nxc3 exd4 11. Qxd4 Nb6 12. Qxd8 Rxd8 13. Bf4 c6 1-0
+
+[Event "Too short to be in the book, though it ends on a note"]
+[Result "0-1"]
+
+1. c4 e5 0-1

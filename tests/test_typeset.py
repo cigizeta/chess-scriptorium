@@ -2,7 +2,7 @@ import chess
 import pytest
 
 from chess_scriptorium.moves import MoveLine, Prose, read_text
-from chess_scriptorium.typeset import numbered, quoted, text_code
+from chess_scriptorium.typeset import numbered, text_html
 
 
 def printed(text: str, *before: str) -> str:
@@ -40,30 +40,12 @@ def test_only_the_line_itself_is_main() -> None:
     assert [word.text for word in numbered(line, 0) if word.main] == ["1.e4", "1...e5"]
 
 
-def test_strings() -> None:
-    assert quoted("*a* #b $c$ <d>") == '"*a* #b $c$ <d>"'
-    assert quoted('a "b" \\n') == '"a \\"b\\" \\\\n"'
-    # The code's end, and Quarto's shortcodes.
-    assert "`" not in quoted("```")
-    assert "{{" not in quoted("{{< here >}}")
-    assert quoted("a   b") == '"a\u00a0\u00a0\u00a0b"'
-    with pytest.raises(ValueError):
-        quoted("a\nb")
-
-
 def test_the_text() -> None:
-    assert text_code(read_text("One.\n\nTwo: [e4 (d4) e5;].", chess.Board()), 0) == (
-        "#note-text(\n"
-        '  "One.",\n'
-        "  linebreak(),\n"
-        "  linebreak(),\n"
-        '  "Two: ",\n'
-        '  main-move("1.e4"),\n'
-        '  " ",\n'
-        '  side-move("(1.d4)"),\n'
-        '  " ",\n'
-        '  main-move("1...e5"),\n'
-        '  ".",\n'
-        ")"
+    assert text_html(read_text("One.\n\nTwo: [e4 (d4) e5;].", chess.Board()), 0) == (
+        'One.\n\nTwo: <b class="move">1.e4</b> <span class="move">(1.d4)</span> '
+        '<b class="move">1...e5</b>.'
     )
-    assert text_code([Prose("One.")], 0) == '#note-text(\n  "One.",\n)'
+
+
+def test_what_means_something_to_html() -> None:
+    assert text_html([Prose("a < b & *c*")], 0) == "a &lt; b &amp; *c*"

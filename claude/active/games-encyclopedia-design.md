@@ -95,8 +95,6 @@ moves would have been printed again and again.
 - What becomes of the code that makes the PDF, and whether Quarto is still needed.
 - Whether thousands of rows in one code are ever a problem: to be seen if it happens. A lower
   maximum of moves makes the tables shorter.
-- The row of a game that comes to its code by another order of moves: the moves above the
-  table are not its own.
 - "Found in" for a position that very many games reach, as the one after 1. e4: perhaps only
   the tables, when the position is within them.
 - Whether endings need a place of their own, by material.

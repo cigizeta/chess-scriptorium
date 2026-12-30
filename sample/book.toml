@@ -4,3 +4,7 @@ subtitle = "Invented notes on chess positions"
 author = "Nobody"
 introduction = "introduction.md"
 license = "The notes of this sample are invented, and say nothing true about chess."
+
+[book.links]
+Source = "https://github.com/cigizeta/chess-scriptorium"
+Author = "https://www.example.org"

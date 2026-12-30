@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from pathlib import Path
 
-from chess_scriptorium.counts import Counts, count_whole, read_files
+from chess_scriptorium.games import Game, play, read_file
 from chess_scriptorium.keys import Key, board_of, key_of
 from chess_scriptorium.notes import FEN_FIELD, Note, NotesError, WrongNote, read_note
 from chess_scriptorium.settings import BookSettings, parse_book_settings
@@ -12,7 +12,7 @@ from chess_scriptorium.settings import BookSettings, parse_book_settings
 @dataclass(frozen=True)
 class Sample:
     notes: list[Note]
-    games: Counts
+    games: list[Game]
     settings: BookSettings
 
 
@@ -20,7 +20,7 @@ def read_sample(folder: Path) -> Sample:
     settings = (folder / "book.toml").read_text(encoding="utf-8")
     return Sample(
         [_read(path) for path in sorted((folder / "notes").glob("*.md"))],
-        count_whole(read_files([folder / "games.pgn"])),
+        play(read_file(folder / "games.pgn")),
         parse_book_settings(settings, folder),
     )
 

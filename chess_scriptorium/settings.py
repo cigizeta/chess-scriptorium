@@ -13,13 +13,14 @@ EXAMPLE = "settings.example.toml"
 KNOWN = {
     "notes": {"repository"},
     "games": {"lichess", "chesscom", "finished_since"},
-    "masters": {"files"},
     "book": {
-        "title", "subtitle", "author", "language", "introduction", "cover", "license", "palette"
+        "title", "subtitle", "author", "language", "introduction", "cover", "license", "links",
+        "palette",
     },
 }
 KNOWN_COLORS = {"paper", "text", "accent"}
 COLOR = re.compile(r"#[0-9a-fA-F]{6}")
+ADDRESS = re.compile(r"https://\S+")
 LANGUAGE = re.compile(r"[a-zA-Z]{2,3}(-[a-zA-Z0-9]+)*")
 
 
@@ -45,6 +46,14 @@ class Palette:
 
 
 @dataclass(frozen=True)
+class SiteLink:
+    """To a place outside the book."""
+
+    name: str
+    address: str
+
+
+@dataclass(frozen=True)
 class BookSettings:
     title: str
     author: str
@@ -56,6 +65,8 @@ class BookSettings:
     """An image, instead of the title page."""
     license: str | None = None
     palette: Palette = Palette()
+    links: tuple[SiteLink, ...] = ()
+    """At the top of the home page, in this order."""
 
 
 @dataclass(frozen=True)
@@ -65,9 +76,7 @@ class Settings:
     accounts: Accounts
     finished_since: date | None
     """Games finished before this day do not count. None: they all do."""
-    masters: tuple[Path, ...]
     book: BookSettings | None = None
-    """Not needed for the table of contents."""
 
 
 def read_settings(folder: Path) -> Settings:
@@ -80,7 +89,7 @@ def read_settings(folder: Path) -> Settings:
 def parse_settings(text: str, folder: Path) -> Settings:
     """Relative paths start from the folder given."""
     found = _tables(text)
-    notes, games, masters = (found.get(name, {}) for name in ("notes", "games", "masters"))
+    notes, games = (found.get(name, {}) for name in ("notes", "games"))
 
     repository = notes.get("repository")
     if not isinstance(repository, str) or not repository:
@@ -94,7 +103,6 @@ def parse_settings(text: str, folder: Path) -> Settings:
         folder / repository,
         accounts,
         _day(games.get("finished_since")),
-        tuple(folder / name for name in _strings(masters.get("files", []))),
         _book(found["book"], folder) if "book" in found else None,
     )
 
@@ -111,6 +119,8 @@ def _tables(text: str) -> dict[str, dict[str, object]]:
         raise SettingsError(f"{FILE}: {error}") from error
     # A misspelled setting would otherwise be ignored without a word.
     for name, table in found.items():
+        if name == "masters":
+            raise SettingsError(f"{FILE}: [masters] is no longer used: remove it")
         if name not in KNOWN or not isinstance(table, dict):
             raise SettingsError(f"{FILE}: unknown: {name}")
         _check_names(name, table, KNOWN[name])
@@ -140,7 +150,19 @@ def _book(table: Mapping[str, object], folder: Path) -> BookSettings:
         folder / cover if cover else None,
         _text(table, "license"),
         _palette(table.get("palette", {})),
+        _links(table.get("links", {})),
     )
+
+
+def _links(value: object) -> tuple[SiteLink, ...]:
+    if not isinstance(value, dict):
+        raise SettingsError(f"{FILE}: the links are a table, [book.links]")
+    links: list[SiteLink] = []
+    for name, address in value.items():
+        if not name.strip() or not isinstance(address, str) or not ADDRESS.fullmatch(address):
+            raise SettingsError(f'{FILE}: a link is written like Author = "https://..."')
+        links.append(SiteLink(name, address))
+    return tuple(links)
 
 
 def _text(table: Mapping[str, object], name: str) -> str | None:
@@ -169,7 +191,7 @@ def _palette(value: object) -> Palette:
 
 def _strings(value: object) -> list[str]:
     if not isinstance(value, list):
-        raise SettingsError(f'{FILE}: accounts and files are written as lists, like ["one"]')
+        raise SettingsError(f'{FILE}: accounts are written as lists, like ["one"]')
     strings = [item for item in value if isinstance(item, str) and item]
     if len(strings) != len(value):
         raise SettingsError(f'{FILE}: a list has something that is not a text, like "one"')

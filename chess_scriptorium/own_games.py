@@ -7,17 +7,42 @@ counts is when it ended.
 import io
 import json
 from collections.abc import Iterable, Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
-from chess_scriptorium.counts import RawGame, read_games
+from chess_scriptorium.games import DRAW, UNKNOWN, Ending, RawGame, read_games
 
 LICHESS_SUFFIX = ".ndjson"
 CHESSCOM_SUFFIX = ".json"
 
-UNFINISHED = ("created", "started")
+NOT_PLAYED = ("created", "started", "aborted", "noStart")
+"""Still going on, or never really begun."""
+WINNERS = {"white": "1-0", "black": "0-1"}
+LICHESS_ENDINGS = {
+    "mate": Ending.CHECKMATE,
+    "resign": Ending.RESIGNATION,
+    "outoftime": Ending.TIMEOUT,
+    # A player who left.
+    "timeout": Ending.ABANDONMENT,
+    "stalemate": Ending.STALEMATE,
+    "insufficientMaterialClaim": Ending.MATERIAL,
+    # By repetition and the like too: the moves will tell.
+    "draw": Ending.AGREEMENT,
+}
+CHESSCOM_ENDINGS = {
+    "checkmated": Ending.CHECKMATE,
+    "resigned": Ending.RESIGNATION,
+    "timeout": Ending.TIMEOUT,
+    "timevsinsufficient": Ending.TIMEOUT,
+    "abandoned": Ending.ABANDONMENT,
+    "stalemate": Ending.STALEMATE,
+    "repetition": Ending.REPETITION,
+    "50move": Ending.FIFTY_MOVES,
+    "insufficient": Ending.MATERIAL,
+    "agreed": Ending.AGREEMENT,
+}
 
 
 class UnknownFormat(ValueError):
@@ -54,9 +79,18 @@ def _lichess(text: str) -> Iterator[FinishedGame]:
         if not line.strip():
             continue
         found: Any = json.loads(line)
-        if found["variant"] == "standard" and found["status"] not in UNFINISHED:
+        if found["variant"] == "standard" and found["status"] not in NOT_PLAYED:
             moves = tuple(found.get("moves", "").split())
-            yield FinishedGame(_moment(found["lastMoveAt"] / 1000), RawGame(moves, True))
+            ending = LICHESS_ENDINGS.get(found["status"], Ending.UNKNOWN)
+            game = RawGame(moves, True, _lichess_result(found, ending), ending)
+            yield FinishedGame(_moment(found["lastMoveAt"] / 1000), game)
+
+
+def _lichess_result(found: Any, ending: Ending) -> str:
+    """A draw has no winner, and nothing else says so."""
+    if "winner" in found:
+        return WINNERS[found["winner"]]
+    return UNKNOWN if ending == Ending.UNKNOWN else DRAW
 
 
 def _chesscom(text: str) -> Iterator[FinishedGame]:
@@ -66,7 +100,17 @@ def _chesscom(text: str) -> Iterator[FinishedGame]:
         if found["rules"] == "chess":
             for game in read_games(io.StringIO(found["pgn"])):
                 if game.standard:
-                    yield FinishedGame(_moment(found["end_time"]), game)
+                    whole = replace(game, ending=_chesscom_ending(found))
+                    yield FinishedGame(_moment(found["end_time"]), whole)
+
+
+def _chesscom_ending(found: Any) -> Ending:
+    """Each player has a word: "win" for the winner, and how it ended for the others."""
+    for player in ("white", "black"):
+        word = found.get(player, {}).get("result")
+        if word in CHESSCOM_ENDINGS:
+            return CHESSCOM_ENDINGS[word]
+    return Ending.UNKNOWN
 
 
 def _moment(seconds: float) -> datetime:

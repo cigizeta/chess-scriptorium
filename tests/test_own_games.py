@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 
+from chess_scriptorium.games import DRAW, Ending
 from chess_scriptorium.own_games import UnknownFormat, read_own
 
 
@@ -53,6 +54,55 @@ def chesscom(folder: Path) -> Path:
 def test_all_the_finished_games(tmp_path: Path) -> None:
     games = read_own([lichess(tmp_path), chesscom(tmp_path)], None)
     assert [game.moves for game in games] == [("e4", "e5"), ("d4", "d5"), ("e4",), ("d4",)]
+
+
+@pytest.mark.parametrize(
+    ("found", "ended"),
+    [
+        ({"status": "mate", "winner": "white"}, [("1-0", Ending.CHECKMATE)]),
+        ({"status": "resign", "winner": "black"}, [("0-1", Ending.RESIGNATION)]),
+        ({"status": "outoftime", "winner": "black"}, [("0-1", Ending.TIMEOUT)]),
+        # The other side had too few pieces to win.
+        ({"status": "outoftime"}, [(DRAW, Ending.TIMEOUT)]),
+        ({"status": "stalemate"}, [(DRAW, Ending.STALEMATE)]),
+        ({"status": "draw"}, [(DRAW, Ending.AGREEMENT)]),
+        ({"status": "unknownFinish"}, [("*", Ending.UNKNOWN)]),
+        ({"status": "aborted"}, []),
+        ({"status": "noStart", "winner": "white"}, []),
+    ],
+)
+def test_how_lichess_says_the_end(
+    tmp_path: Path, found: dict[str, str], ended: list[tuple[str, Ending]]
+) -> None:
+    path = tmp_path / "games.ndjson"
+    whole = {"variant": "standard", "lastMoveAt": seconds(2020, 1, 1) * 1000, "moves": "e4"}
+    path.write_text(json.dumps(whole | found), encoding="utf-8")
+    assert [(game.result, game.ending) for game in read_own([path], None)] == ended
+
+
+@pytest.mark.parametrize(
+    ("result", "white", "black", "ending"),
+    [
+        ("0-1", "timeout", "win", Ending.TIMEOUT),
+        ("1-0", "win", "resigned", Ending.RESIGNATION),
+        (DRAW, "repetition", "repetition", Ending.REPETITION),
+        (DRAW, "50move", "50move", Ending.FIFTY_MOVES),
+        ("1-0", "win", "a new word", Ending.UNKNOWN),
+    ],
+)
+def test_how_chesscom_says_the_end(
+    tmp_path: Path, result: str, white: str, black: str, ending: Ending
+) -> None:
+    path = tmp_path / "2020-05.json"
+    game = {
+        "rules": "chess",
+        "end_time": seconds(2020, 5, 1),
+        "pgn": f'[Result "{result}"]\n\n1. e4 {result}\n',
+        "white": {"result": white},
+        "black": {"result": black},
+    }
+    path.write_text(json.dumps({"games": [game]}), encoding="utf-8")
+    assert [(one.result, one.ending) for one in read_own([path], None)] == [(result, ending)]
 
 
 def test_a_game_counts_by_its_end_not_its_beginning(tmp_path: Path) -> None:

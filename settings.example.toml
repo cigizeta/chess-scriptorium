@@ -6,30 +6,30 @@
 repository = "../your-notes"
 
 [games]
-# The accounts whose finished games count. At least one.
+# The accounts whose finished games count, of anyone: at least one. The book never says who
+# played.
 lichess = ["your-name"]
 chesscom = ["your-name"]
 # Optional: games that ended before this day (UTC) do not count.
 # finished_since = 2020-01-31
 
-[masters]
-# Optional: any PGN files, also compressed (.pgn.zst), for the most common path to
-# each position.
-files = []
-
 [book]
-# Needed to make the book, not for the table of contents.
 title = "Your Title"
 author = "Your Name"
 # All the others are optional.
 # subtitle = "Your Subtitle"
 # language = "en"
-# A Markdown file, printed before the notes.
+# A Markdown file, printed before the contents.
 # introduction = "../your-book/introduction.md"
-# An image (PNG, JPEG or SVG) as the first page, instead of the title and the author.
+# An image (PNG, JPEG or SVG) for the home page, instead of the title and the author.
 # cover = "../your-book/cover.png"
 # One line, printed in the credits.
 # license = "All rights reserved."
+
+# Links at the top of the home page, with the names you like, in this order.
+# [book.links]
+# Author = "https://www.example.org"
+# "My other book" = "https://www.example.org/other"
 
 # [book.palette]
 # paper = "#ffffff"

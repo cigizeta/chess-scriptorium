@@ -6,8 +6,8 @@ notes are read in their new format. The design is in design.md. Next:
 1. The specification of the notes, `docs/note-format.md`: written, for the developer
    to read.
 2. **The book is being designed again,** as an encyclopedia of the user's games in ECO's
-   form: games-encyclopedia-design.md, with what is decided and what is open. No code
-   before it is settled and has a plan.
+   form: games-encyclopedia-design.md, with what is decided and what is open. The plan is
+   website-plan.md: steps 1 and 2 are written, to be run, and the sample to be judged.
 3. A website only: the PDF and the EPUB are dropped (decided). Fattorini's `docs/` and
    `bin/site` have a working setup. The first PDF, by chapters, works and is committed
    (pdf-plan.md). A second layout is in the working tree, never run

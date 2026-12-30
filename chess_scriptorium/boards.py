@@ -1,10 +1,15 @@
-"""The drawing of a position."""
+"""The drawing of a position.
+
+The squares and the pieces are files shared by all the pages: a page only says where the
+pieces are. Whole drawings would make a page many times larger.
+"""
 
 import chess
 import chess.svg
 
 from chess_scriptorium.settings import Palette
 
+BOARD = "board.svg"
 SIZE = 394
 """Of python-chess's drawing: eight squares of 45, the coordinates and the borders."""
 SQUARE = 45
@@ -15,11 +20,15 @@ SIDE = 20
 MARK = 12
 
 
-def draw(board: chess.Board, palette: Palette) -> str:
-    """As SVG, White at the bottom. A small square at the right says who is to move: at
-    that side's edge, and of its color."""
-    drawn = chess.svg.board(
-        board,
+def piece_file(piece: chess.Piece) -> str:
+    # Not "N" and "n": Windows takes them for one name.
+    return f"pieces/{'w' if piece.color == chess.WHITE else 'b'}{piece.symbol().lower()}.svg"
+
+
+def shared_files(palette: Palette) -> dict[str, str]:
+    """The empty board and the pieces, by their names."""
+    empty = chess.svg.board(
+        chess.Board(None),
         borders=True,
         colors={
             "square light": mix(palette.paper, palette.text, 0.06),
@@ -30,18 +39,43 @@ def draw(board: chess.Board, palette: Palette) -> str:
             "outer border": palette.paper,
         },
     )
-    box, end = f'viewBox="0 0 {SIZE} {SIZE}"', "</svg>"
-    if box not in drawn or not drawn.endswith(end):
+    if f'viewBox="0 0 {SIZE} {SIZE}"' not in empty:
         raise ValueError("python-chess draws the board in another way: its version changed")
-    rank = 7 if board.turn == chess.WHITE else 0
-    y = OFFSET + rank * SQUARE + (SQUARE - MARK) // 2
-    color = "#ffffff" if board.turn == chess.WHITE else "#000000"
-    mark = (
+    pieces = [
+        chess.Piece(kind, color) for color in chess.COLORS for kind in chess.PIECE_TYPES
+    ]
+    return {BOARD: str(empty)} | {
+        piece_file(piece): str(chess.svg.piece(piece)) for piece in pieces
+    }
+
+
+def draw(board: chess.Board, up: str) -> str:
+    """As SVG inside a page, White at the bottom. A small square at the right says who is to
+    move: at that side's edge, and of its color. The second argument leads from the page's
+    folder to the site's."""
+    lines = [
+        f'<svg class="board" viewBox="{-SIDE} 0 {SIZE + 2 * SIDE} {SIZE}" role="img" '
+        f'aria-label="{board.epd(en_passant="legal")}">',
+        f'<image href="{up}{BOARD}" width="{SIZE}" height="{SIZE}"/>',
+    ]
+    for square, piece in sorted(board.piece_map().items()):
+        x = OFFSET + chess.square_file(square) * SQUARE
+        y = _top(chess.square_rank(square))
+        lines.append(
+            f'<image href="{up}{piece_file(piece)}" x="{x}" y="{y}" '
+            f'width="{SQUARE}" height="{SQUARE}"/>'
+        )
+    white = board.turn == chess.WHITE
+    y = _top(0 if white else 7) + (SQUARE - MARK) // 2
+    lines.append(
         f'<rect x="{SIZE}" y="{y}" width="{MARK}" height="{MARK}" '
-        f'fill="{color}" stroke="#000000" stroke-width="1.5"/>'
+        f'fill="{"#ffffff" if white else "#000000"}" stroke="#000000" stroke-width="1.5"/>'
     )
-    wider = f'viewBox="{-SIDE} 0 {SIZE + 2 * SIDE} {SIZE}"'
-    return drawn.replace(box, wider, 1).removesuffix(end) + mark + end
+    return "\n".join([*lines, "</svg>"])
+
+
+def _top(rank: int) -> int:
+    return OFFSET + (7 - rank) * SQUARE
 
 
 def mix(one: str, other: str, share: float) -> str:

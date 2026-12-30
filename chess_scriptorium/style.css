@@ -1,0 +1,222 @@
+/* The colors are written before this, from the settings: --paper, --text, --accent. */
+
+body {
+  margin: 0 auto;
+  padding: 1.5rem 1rem 4rem;
+  max-width: 44rem;
+  background: var(--paper);
+  color: var(--text);
+  font: 1.1rem/1.55 Georgia, "Times New Roman", serif;
+}
+
+/* A table takes all the width there is. */
+body.table {
+  max-width: 76rem;
+}
+
+h1 {
+  font-size: 1.7rem;
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+a:hover,
+a:focus-visible,
+a.note,
+.introduction a {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+nav {
+  font-size: 0.95rem;
+}
+
+/* The links that leave the site, each with an arrow out of a box in the link's own color. */
+.site-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.2rem 1.2rem;
+}
+
+.site-links a::after {
+  content: "";
+  display: inline-block;
+  width: 0.65em;
+  height: 0.65em;
+  margin-left: 0.25em;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M6 1h5v5L9 4 6 7 5 6l3-3z'/%3E%3Cpath d='M1 2h4v1H2v7h7V7h1v4H1z'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+img.cover {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  max-height: 90vh;
+}
+
+header.title {
+  margin: 3rem 0;
+  text-align: center;
+}
+
+header.title h1 {
+  font-size: 2.4rem;
+  margin-bottom: 0.5rem;
+}
+
+header.title p {
+  margin: 0.4rem 0;
+}
+
+/* The table of contents: a name, dots, its codes. */
+.contents ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.contents ul ul {
+  padding-left: 1.6rem;
+}
+
+.contents h3 {
+  font-size: 1.25rem;
+  margin: 1.6rem 0 0.3rem;
+}
+
+.entry {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding: 0.1rem 0;
+}
+
+.codes {
+  max-width: 60%;
+  text-align: right;
+}
+
+.contents .opening {
+  font-weight: bold;
+}
+
+.dots {
+  flex: 1;
+  min-width: 1.5rem;
+  border-bottom: 2px dotted color-mix(in srgb, var(--text) 45%, transparent);
+}
+
+/* A code in its box, and beside it, between two lines, the moves its table goes on from. */
+.above {
+  display: flex;
+  align-items: stretch;
+  gap: 0.8rem;
+  margin: 1.5rem 0 1rem;
+}
+
+.above h1 {
+  margin: 0;
+  padding: 0.5rem 0.9rem;
+  border: 2px solid var(--accent);
+}
+
+.above p {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.45rem;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0.3rem 0.5rem;
+  border-top: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  font-weight: bold;
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  border-bottom: 2px solid var(--accent);
+  line-height: 1.4;
+}
+
+th,
+td {
+  padding: 0.45rem 0.9rem 0.45rem 0;
+  text-align: left;
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+thead th {
+  font-weight: normal;
+}
+
+/* The row or the footnote that a link has led to. */
+:target {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+/* Under the table: the number of the row, and its games. */
+.footnote {
+  display: grid;
+  grid-template-columns: 2.2rem 1fr;
+  margin-top: 0.8rem;
+  font-size: 0.95rem;
+}
+
+.footnote p {
+  margin: 0 0 0.3rem;
+}
+
+sup {
+  font-size: 0.7em;
+  line-height: 0;
+  margin-left: 0.15em;
+}
+
+/* More room for a finger, without moving anything. */
+sup a {
+  margin: -0.8em -1em -0.8em -0.2em;
+  padding: 0.8em 1em 0.8em 0.2em;
+}
+
+.board {
+  display: block;
+  width: 100%;
+  max-width: 28rem;
+  margin: 1.2rem auto 1.6rem;
+}
+
+.text {
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.move,
+.result {
+  white-space: nowrap;
+}
+
+footer {
+  margin-top: 4rem;
+  border-top: 1px solid color-mix(in srgb, var(--text) 30%, transparent);
+  font-size: 0.9rem;
+}

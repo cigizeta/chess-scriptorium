@@ -2,7 +2,7 @@
 fen: rnbqkbnr/ppp2ppp/4p3/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq -
 ---
 
-Here Black is to move, and the note is longer than a page.
+Here Black is to move, and the note is a long one.
 
 The main line, with a long variation:
 [c5; c3 Nc6; Nf3 Qb6; a3 (Bd3 cxd4; cxd4 Bd7; O-O Nxd4; Nxd4 Qxd4; Nc3) c4; =]
@@ -27,4 +27,4 @@ Then the same question again, from the other side of the board. It takes longer 
 
 A plan is worth more when it can be said in one sentence. For White: hold the center, then attack the king. For Black: break the center, then nobody attacks anybody. The two plans cannot both succeed, and the game is about which of them is one move faster.
 
-The last paragraph should be on the second page. There the line at the top still says where the note is, and the links to the other notes come after the text.
+This is the last paragraph, and nothing comes after it.

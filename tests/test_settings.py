@@ -10,6 +10,7 @@ from chess_scriptorium.settings import (
     BookSettings,
     Palette,
     Settings,
+    SiteLink,
     SettingsError,
     parse_book_settings,
     parse_settings,
@@ -26,20 +27,17 @@ GAMES = '[games]\nlichess = ["one"]\n'
 def test_all_the_settings() -> None:
     text = (
         f'{NOTES}[games]\nlichess = ["One", "one"]\nchesscom = ["two_2", "th-ree"]\n'
-        'finished_since = 2020-01-31\n[masters]\nfiles = ["data/a.pgn", "b.pgn"]\n'
+        "finished_since = 2020-01-31\n"
     )
     assert parse_settings(text, HERE) == Settings(
         HERE / "../some-notes",
         Accounts(("one",), ("two_2", "th-ree")),
         date(2020, 1, 31),
-        (HERE / "data/a.pgn", HERE / "b.pgn"),
     )
 
 
 def test_only_the_necessary_ones() -> None:
-    settings = parse_settings(NOTES + GAMES, HERE)
-    assert settings.finished_since is None
-    assert settings.masters == ()
+    assert parse_settings(NOTES + GAMES, HERE).finished_since is None
 
 
 def test_the_book() -> None:
@@ -54,6 +52,17 @@ def test_the_book() -> None:
     assert parse_settings(NOTES + GAMES + text, HERE).book == book
     assert parse_book_settings(text, HERE) == book
     assert parse_settings(NOTES + GAMES, HERE).book is None
+
+
+def test_the_links_keep_their_order() -> None:
+    text = (
+        '[book]\ntitle = "One"\nauthor = "Nobody"\n[book.links]\n'
+        'Source = "https://example.org/b"\n"My page" = "https://example.org/a"\n'
+    )
+    assert parse_book_settings(text, HERE).links == (
+        SiteLink("Source", "https://example.org/b"),
+        SiteLink("My page", "https://example.org/a"),
+    )
 
 
 def test_the_example_can_be_read() -> None:
@@ -82,7 +91,7 @@ def test_from_the_file(tmp_path: Path) -> None:
         f'{NOTES}{GAMES}finished_since = "2020-01-31"',
         f"{NOTES}{GAMES}finished_since = 2020-01-31T10:00:00",
         f"{NOTES}{GAMES}[master]\nfiles = []",
-        f'{NOTES}{GAMES}[masters]\nfiles = "a.pgn"',
+        f'{NOTES}{GAMES}[masters]\nfiles = []',
         f"{NOTES}{GAMES}[book]",
         f'{NOTES}{GAMES}[book]\ntitle = "One"',
         f'{NOTES}{GAMES}[book]\ntitle = "One"\nauthor = 1',
@@ -90,6 +99,9 @@ def test_from_the_file(tmp_path: Path) -> None:
         f'{NOTES}{GAMES}[book]\ntitle = "One"\nauthor = "Nobody"\npalette = "red"',
         f'{NOTES}{GAMES}[book]\ntitle = "One"\nauthor = "Nobody"\n[book.palette]\npaper = "red"',
         f'{NOTES}{GAMES}[book]\ntitle = "One"\nauthor = "Nobody"\n[book.palette]\nred = "#ff0000"',
+        f'{NOTES}{GAMES}[book]\ntitle = "One"\nauthor = "Nobody"\nlinks = "https://example.org"',
+        f'{NOTES}{GAMES}[book]\ntitle = "One"\nauthor = "Nobody"\n[book.links]\nA = "example.org"',
+        f'{NOTES}{GAMES}[book]\ntitle = "One"\nauthor = "Nobody"\n[book.links]\nA = "javascript:x"',
     ],
 )
 def test_wrong_settings(text: str) -> None:
