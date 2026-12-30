@@ -1,6 +1,6 @@
 # The PDF -- Plan
 
-Status: approved (2026-12-30). Step 1 written, its tests and mypy not run yet.
+Status: approved (2026-12-30). Steps 1 and 2 written, their tests and mypy not run yet; the real notes are all read.
 Design: design.md.
 The notes' format: `docs/note-format.md`.
 
@@ -51,8 +51,8 @@ the starting position, the chapters, the credits.
 - **A note's page:** the trail, the title, the board, the text, "Reached from" and "Leads
   to". What does not fit goes on to the next page. A link's title is not printed when
   there is nothing under it.
-- **The board:** drawn by python-chess, White at the bottom, with coordinates, in the
-  palette's colors, some 9 cm wide, centered. The mark of the side to move is drawn in the same
+- **The board:** drawn by python-chess, White at the bottom, with coordinates, its squares
+  plain (decided: not hatched) in the palette's colors, some 9 cm wide, centered. The mark of the side to move is drawn in the same
   SVG. The FEN is its description for screen readers, never printed.
 - **The bookmarks:** the whole tree, down to the notes.
 - **The title page,** without a cover: title, subtitle, author. A cover replaces it: the
@@ -87,7 +87,8 @@ given. `toc` goes on working without `[book]`.
 - `notes.py`: gives the notes with their text, not only the keys. A note without text
   is an error.
 - `links.py`: the nearest notes before and after each, by the moves in the user's games.
-  Circles in the moves are walked once.
+  Circles in the moves are walked once. The most played of several ways is the one whose
+  least played move was played most; then the shortest; then alphabetically.
 - `pages.py`: the book as Markdown, from the contents, the notes and the links.
 - `boards.py`: the SVG.
 - `pdf.py`: writes the folder and runs Quarto; a failure is shown as Quarto says it.
