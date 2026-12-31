@@ -6,9 +6,9 @@ games-encyclopedia-design.md; what this plan adds to that is marked "new".
 
 ## The commands
 
-    python chess-scriptorium.py site <folder>
-    python chess-scriptorium.py sample <folder>
-    python chess-scriptorium.py sync <site> <target>
+    python chess-stamperia.py site <folder>
+    python chess-stamperia.py sample <folder>
+    python chess-stamperia.py sync <site> <target>
 
 - `site` makes the book from the settings; `sample` the one of invented games and notes, with
   no settings and no network. The folder is new or empty, otherwise they stop. Everything is

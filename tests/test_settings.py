@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from chess_scriptorium.settings import (
+from chess_stamperia.settings import (
     EXAMPLE,
     FILE,
     Accounts,

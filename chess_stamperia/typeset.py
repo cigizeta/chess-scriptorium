@@ -8,7 +8,7 @@ from collections.abc import Sequence
 from html import escape
 from typing import NamedTuple
 
-from chess_scriptorium.moves import MoveLine, Part
+from chess_stamperia.moves import MoveLine, Part
 
 
 class Word(NamedTuple):

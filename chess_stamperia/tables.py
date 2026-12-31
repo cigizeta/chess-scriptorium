@@ -6,9 +6,9 @@ from dataclasses import dataclass
 
 import chess
 
-from chess_scriptorium.games import UNKNOWN, Ending, Game
-from chess_scriptorium.keys import START, Key, key_of
-from chess_scriptorium.openings import Line, Openings
+from chess_stamperia.games import UNKNOWN, Ending, Game
+from chess_stamperia.keys import START, Key, key_of
+from chess_stamperia.openings import Line, Openings
 
 DEPTH = 24
 """The half-moves of a row at most: 12 moves by each side."""

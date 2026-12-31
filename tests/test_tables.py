@@ -2,11 +2,11 @@ from collections.abc import Sequence
 
 import chess
 
-from chess_scriptorium.contents import make_contents
-from chess_scriptorium.games import Game, RawGame, play
-from chess_scriptorium.keys import START, Key, key_of
-from chess_scriptorium.openings import HEADER, index, parse_lines
-from chess_scriptorium.tables import DEPTH, Code, belongs, choose, make_tables, place_notes
+from chess_stamperia.contents import make_contents
+from chess_stamperia.games import Game, RawGame, play
+from chess_stamperia.keys import START, Key, key_of
+from chess_stamperia.openings import HEADER, index, parse_lines
+from chess_stamperia.tables import DEPTH, Code, belongs, choose, make_tables, place_notes
 
 OPENINGS = index(
     parse_lines(

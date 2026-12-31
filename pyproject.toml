@@ -4,7 +4,7 @@
 [tool.mypy]
 strict = true
 python_version = "3.14"
-files = ["chess_scriptorium", "tests"]
+files = ["chess_stamperia", "tests"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

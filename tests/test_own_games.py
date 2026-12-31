@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from chess_scriptorium.games import DRAW, Ending
-from chess_scriptorium.own_games import UnknownFormat, read_own
+from chess_stamperia.games import DRAW, Ending
+from chess_stamperia.own_games import UnknownFormat, read_own
 
 
 def seconds(year: int, month: int, day: int, hour: int = 0) -> int:

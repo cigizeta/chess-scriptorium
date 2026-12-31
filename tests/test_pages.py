@@ -6,14 +6,14 @@ from pathlib import Path
 
 import pytest
 
-from chess_scriptorium.games import Game, play, read_file
-from chess_scriptorium.keys import START, Key, encoded
-from chess_scriptorium.openings import index, read_lines
-from chess_scriptorium.pages import Book, make_book
-from chess_scriptorium.sample import Sample, read_sample
-from chess_scriptorium.settings import SettingsError
-from chess_scriptorium.site import SiteError, make_site, write_site
-from chess_scriptorium.tables import DEPTH
+from chess_stamperia.games import Game, play, read_file
+from chess_stamperia.keys import START, Key, encoded
+from chess_stamperia.openings import index, read_lines
+from chess_stamperia.pages import Book, make_book
+from chess_stamperia.sample import Sample, read_sample
+from chess_stamperia.settings import SettingsError
+from chess_stamperia.site import SiteError, make_site, write_site
+from chess_stamperia.tables import DEPTH
 
 SAMPLE = Path(__file__).resolve().parent.parent / "sample"
 BEYOND = Key("3rnnk1/ppq2pp1/2pbb2p/3p4/3P4/2PBBN1P/PPQ2PP1/4RNK1 w - -")

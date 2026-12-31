@@ -1,4 +1,4 @@
-This book shows what Chess Scriptorium makes of a few games and notes. They are all
+This book shows what Chess Stamperia makes of a few games and notes. They are all
 **invented**: nobody should learn chess from them.
 
 The introduction is the author's, in Markdown. It can have *italics*, links as

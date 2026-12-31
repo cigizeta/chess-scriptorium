@@ -7,7 +7,7 @@ pieces are. Whole drawings would make a page many times larger.
 import chess
 import chess.svg
 
-from chess_scriptorium.settings import Palette
+from chess_stamperia.settings import Palette
 
 BOARD = "board.svg"
 SIZE = 394

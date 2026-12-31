@@ -2,7 +2,7 @@ import io
 
 import pytest
 
-from chess_scriptorium.games import (
+from chess_stamperia.games import (
     DRAW,
     Ending,
     RawGame,
@@ -11,7 +11,7 @@ from chess_scriptorium.games import (
     play,
     read_games,
 )
-from chess_scriptorium.keys import START
+from chess_stamperia.keys import START
 
 
 def game(moves: str) -> RawGame:

@@ -7,7 +7,7 @@ from importlib.resources import files
 
 import chess
 
-from chess_scriptorium.keys import Key, key_of
+from chess_stamperia.keys import Key, key_of
 
 HEADER = "eco\tname\tpgn"
 MOVE_NUMBER = re.compile(r"\d+\.+")
@@ -69,7 +69,7 @@ def index(lines: Iterable[Line]) -> Openings:
 
 def read_lines() -> list[Line]:
     """The whole list, in its own order."""
-    folder = files("chess_scriptorium").joinpath("names")
+    folder = files("chess_stamperia").joinpath("names")
     return [
         line
         for volume in "abcde"

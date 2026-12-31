@@ -1,6 +1,6 @@
-# CLAUDE.md -- Chess Scriptorium
+# CLAUDE.md -- Chess Stamperia
 
-**Chess Scriptorium** is a command-line tool, written in Python, that turns the
+**Chess Stamperia** is a command-line tool, written in Python, that turns the
 user's finished games, and their notes on chess positions, written to a simple specification,
 into a website laid out as an encyclopedia of openings.
 

@@ -1,23 +1,22 @@
-# Chess Scriptorium
+# Chess Stamperia
 
 <div align="center">
 
 <br>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/logo/logo-dark.svg">
-  <img src="docs/logo/logo.svg" alt="Chess Scriptorium's logo: a white pawn on a dark square, with three blue paths leading down from it to three squares" width="224">
-</picture>
+<img src="docs/logo/logo.svg" alt="Chess Stamperia's logo: a wooden printing press, with an iron screw and lever" width="224">
 
 <br>
 <br>
 
 </div>
 
-Chess Scriptorium is a command-line tool, written in Python, that turns your finished games and
+Chess Stamperia is a command-line tool, written in Python, that turns your finished games and
 your notes on chess positions into a website, laid out like the printed encyclopedias of chess
 openings. The games come from Lichess and Chess.com. The notes are Markdown files, one for each
 position, in a [simple format](docs/note-format.md) that any program can write.
+
+A *stamperia* is a printing house, in Italian: you write the notes, and the press makes the book.
 
 ## The book
 
@@ -36,7 +35,7 @@ The book never says who played. Nor is it a database of games: a game is in it o
 
 A note is in the book when its position occurs in one of these games.
 
-## Running Chess Scriptorium
+## Running Chess Stamperia
 
 It needs Python 3.14 or later, and Git. The commands are for Git Bash on Windows; elsewhere, the
 second one is `source .venv/bin/activate`.
@@ -57,7 +56,7 @@ To see how a book looks, make the sample one, from invented games and notes. The
 new, or empty:
 
 ```bash
-python chess-scriptorium.py sample ../sample-book
+python chess-stamperia.py sample ../sample-book
 ```
 
 Then open `index.html`, in that folder, with your browser.
@@ -74,7 +73,7 @@ cp settings.example.toml settings.toml
 Then make the book, in a folder that is again new, or empty:
 
 ```bash
-python chess-scriptorium.py site ../your-book
+python chess-stamperia.py site ../your-book
 ```
 
 It downloads your new games, says which notes it leaves out, and writes the pages. They are plain
@@ -104,8 +103,7 @@ longer matches if the one on the server is deleted and made again, as after a me
 The codes and names of the openings are from
 [Lichess's list](https://github.com/lichess-org/chess-openings), in the public domain (CC0). The
 rules of chess, and the drawings of the boards, are from
-[python-chess](https://github.com/niklasf/python-chess). The pieces, and the pawn in the logo, are
-by Colin M.L. Burnett.
+[python-chess](https://github.com/niklasf/python-chess). The pieces are by Colin M.L. Burnett.
 
 ## License
 

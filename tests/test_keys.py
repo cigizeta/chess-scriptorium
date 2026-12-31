@@ -1,7 +1,7 @@
 import chess
 import pytest
 
-from chess_scriptorium.keys import (
+from chess_stamperia.keys import (
     START,
     InvalidNoteName,
     Key,

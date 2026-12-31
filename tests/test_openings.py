@@ -1,8 +1,8 @@
 import chess
 import pytest
 
-from chess_scriptorium.keys import Key, key_of
-from chess_scriptorium.openings import HEADER, Line, index, parse_lines, read_lines, split_name
+from chess_stamperia.keys import Key, key_of
+from chess_stamperia.openings import HEADER, Line, index, parse_lines, read_lines, split_name
 
 
 @pytest.fixture(scope="module")

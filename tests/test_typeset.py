@@ -1,8 +1,8 @@
 import chess
 import pytest
 
-from chess_scriptorium.moves import MoveLine, Prose, read_text
-from chess_scriptorium.typeset import numbered, text_html
+from chess_stamperia.moves import MoveLine, Prose, read_text
+from chess_stamperia.typeset import numbered, text_html
 
 
 def printed(text: str, *before: str) -> str:

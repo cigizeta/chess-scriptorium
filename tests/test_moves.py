@@ -1,7 +1,7 @@
 import chess
 import pytest
 
-from chess_scriptorium.moves import MoveLine, Part, Played, Prose, WrongMoves, read_text
+from chess_stamperia.moves import MoveLine, Part, Played, Prose, WrongMoves, read_text
 
 TRUE_MINUS = "\u2212"
 

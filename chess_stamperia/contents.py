@@ -4,8 +4,8 @@ as other books have the pages."""
 from collections.abc import Sequence
 from dataclasses import dataclass
 
-from chess_scriptorium.openings import split_name
-from chess_scriptorium.tables import Code
+from chess_stamperia.openings import split_name
+from chess_stamperia.tables import Code
 
 
 @dataclass(frozen=True)

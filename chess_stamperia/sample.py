@@ -3,10 +3,10 @@
 from dataclasses import dataclass
 from pathlib import Path
 
-from chess_scriptorium.games import Game, play, read_file
-from chess_scriptorium.keys import Key, board_of, key_of
-from chess_scriptorium.notes import FEN_FIELD, Note, NotesError, WrongNote, read_note
-from chess_scriptorium.settings import BookSettings, parse_book_settings
+from chess_stamperia.games import Game, play, read_file
+from chess_stamperia.keys import Key, board_of, key_of
+from chess_stamperia.notes import FEN_FIELD, Note, NotesError, WrongNote, read_note
+from chess_stamperia.settings import BookSettings, parse_book_settings
 
 
 @dataclass(frozen=True)

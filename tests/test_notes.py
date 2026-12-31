@@ -4,9 +4,9 @@ from pathlib import Path
 
 import pytest
 
-from chess_scriptorium.keys import Key, note_name
-from chess_scriptorium.moves import MoveLine, Played, Prose
-from chess_scriptorium.notes import NotesError, NotesRepository
+from chess_stamperia.keys import Key, note_name
+from chess_stamperia.moves import MoveLine, Played, Prose
+from chess_stamperia.notes import NotesError, NotesRepository
 
 WHITE_KNIGHT = Key("4k3/8/8/8/8/8/8/N3K3 w - -")
 BLACK_KNIGHT = Key("4k3/8/8/8/8/8/8/n3K3 w - -")

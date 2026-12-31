@@ -15,8 +15,8 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlencode
 
-from chess_scriptorium.own_games import CHESSCOM_SUFFIX, LICHESS_SUFFIX
-from chess_scriptorium.settings import Accounts
+from chess_stamperia.own_games import CHESSCOM_SUFFIX, LICHESS_SUFFIX
+from chess_stamperia.settings import Accounts
 
 Fetch = Callable[[str], bytes]
 """Gives what is at an address, or raises DownloadError."""
@@ -37,7 +37,7 @@ class DownloadError(Exception):
 
 
 def fetch(url: str) -> bytes:
-    headers = {"User-Agent": "chess-scriptorium"}
+    headers = {"User-Agent": "chess-stamperia"}
     if url.startswith(LICHESS):
         # Otherwise it sends PGN.
         headers["Accept"] = "application/x-ndjson"

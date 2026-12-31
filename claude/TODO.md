@@ -14,12 +14,15 @@ Next, in this order:
    played: a finished game can reach the same position, and then the note is in the book.
    The developer checks this before publishing. Also to settle then: the exact license of the
    pieces' drawings.
-4. Chess Scriptorium in the list of projects on the developer's page: its logo is in
-   `docs/logo/`, for light and dark backgrounds. The entry is ready in
-   `data/webpage-preview/index.html`, which Git ignores, if it is still there.
+4. Chess Stamperia in the list of projects on the developer's page: its logo, a printing press,
+   is `docs/logo/logo.svg`, one file for light and dark backgrounds. The entry in
+   `data/webpage-preview/index.html`, which Git ignores, still has the tool's former name and
+   logo: bring it up to date first.
 
-Later: an icon for the browser's tab. A lone pawn is Chess.com's, and a lone tree is a common
-symbol; the logo has both, and is too detailed for 16 pixels.
+Later: an icon for the browser's tab. It belongs to each book, not to the tool, so it would be a
+setting that says where the icon's file is.
+
+The tool had another name until 2026-12-31: the documents in `done/` and `archived/` keep it.
 
 To look at again when there are more notes: long rows and long tables, footnotes with many
 games, and how the contents look with many codes.

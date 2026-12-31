@@ -7,15 +7,15 @@ from collections.abc import Sequence
 from datetime import UTC, datetime
 from pathlib import Path
 
-from chess_scriptorium.download import DownloadError, download
-from chess_scriptorium.games import Game, UnreadableGame, play
-from chess_scriptorium.notes import Note, NotesError, NotesRepository
-from chess_scriptorium.openings import index, read_lines
-from chess_scriptorium.own_games import UnknownFormat, read_own
-from chess_scriptorium.pages import make_book
-from chess_scriptorium.sample import read_sample
-from chess_scriptorium.settings import BookSettings, Settings, SettingsError, read_settings
-from chess_scriptorium.site import SiteError, check_empty, make_site, write_site
+from chess_stamperia.download import DownloadError, download
+from chess_stamperia.games import Game, UnreadableGame, play
+from chess_stamperia.notes import Note, NotesError, NotesRepository
+from chess_stamperia.openings import index, read_lines
+from chess_stamperia.own_games import UnknownFormat, read_own
+from chess_stamperia.pages import make_book
+from chess_stamperia.sample import read_sample
+from chess_stamperia.settings import BookSettings, Settings, SettingsError, read_settings
+from chess_stamperia.site import SiteError, check_empty, make_site, write_site
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -24,7 +24,7 @@ SAMPLE = ROOT / "sample"
 
 def main(arguments: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        prog="chess-scriptorium.py",
+        prog="chess-stamperia.py",
         description="Turns games and notes on chess positions into an encyclopedia of openings.",
     )
     commands = parser.add_subparsers(dest="command", required=True)

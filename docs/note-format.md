@@ -1,6 +1,6 @@
 # The format of the notes
 
-Chess Scriptorium makes a book from notes on chess positions, one note for each
+Chess Stamperia makes a book from notes on chess positions, one note for each
 position. This is how their files are written.
 
 The author of this repository writes notes with

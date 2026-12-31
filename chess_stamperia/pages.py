@@ -9,14 +9,14 @@ from importlib.resources import files
 import chess
 from markdown_it import MarkdownIt
 
-from chess_scriptorium.boards import draw, shared_files
-from chess_scriptorium.contents import Volume, make_contents
-from chess_scriptorium.games import UNKNOWN, Game
-from chess_scriptorium.keys import START, Key, board_of, encoded
-from chess_scriptorium.notes import Note
-from chess_scriptorium.openings import Openings
-from chess_scriptorium.settings import BookSettings, Palette
-from chess_scriptorium.tables import (
+from chess_stamperia.boards import draw, shared_files
+from chess_stamperia.contents import Volume, make_contents
+from chess_stamperia.games import UNKNOWN, Game
+from chess_stamperia.keys import START, Key, board_of, encoded
+from chess_stamperia.notes import Note
+from chess_stamperia.openings import Openings
+from chess_stamperia.settings import BookSettings, Palette
+from chess_stamperia.tables import (
     Code,
     Continuation,
     NotePlace,
@@ -24,9 +24,9 @@ from chess_scriptorium.tables import (
     choose,
     place_notes,
 )
-from chess_scriptorium.typeset import number_before, text_html
+from chess_stamperia.typeset import number_before, text_html
 
-REPOSITORY = "https://github.com/cigizeta/chess-scriptorium"
+REPOSITORY = "https://github.com/cigizeta/chess-stamperia"
 START_TITLE = "The starting position"
 SAME = "..."
 """In the place of a move that the row above has already, or that is above the table."""
@@ -206,7 +206,7 @@ class _Writer:
         license_ = self._settings.license
         return [
             "<footer>",
-            f"<p>Made with {_link(REPOSITORY, 'Chess Scriptorium')}. "
+            f"<p>Made with {_link(REPOSITORY, 'Chess Stamperia')}. "
             "The names and the codes of the openings are from "
             f"the list of {_link('https://github.com/lichess-org/chess-openings', 'Lichess')}, "
             "in the public domain (CC0). The boards are drawn by "
@@ -313,7 +313,7 @@ def _entry(name: str, codes: Sequence[str], kind: str = "entry") -> str:
 
 
 def _style(palette: Palette) -> str:
-    rules = files("chess_scriptorium").joinpath("style.css").read_text(encoding="utf-8")
+    rules = files("chess_stamperia").joinpath("style.css").read_text(encoding="utf-8")
     return (
         f":root {{\n  --paper: {palette.paper};\n  --text: {palette.text};\n"
         f"  --accent: {palette.accent};\n}}\n\n{rules}"

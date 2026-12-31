@@ -8,8 +8,8 @@ import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 
-from chess_scriptorium.keys import InvalidNoteName, Key, board_of, key_from_note_name
-from chess_scriptorium.moves import Part, WrongMoves, read_text
+from chess_stamperia.keys import InvalidNoteName, Key, board_of, key_from_note_name
+from chess_stamperia.moves import Part, WrongMoves, read_text
 
 FOLDER = "notes"
 

@@ -12,7 +12,7 @@ from datetime import UTC, date, datetime
 from pathlib import Path
 from typing import Any
 
-from chess_scriptorium.games import DRAW, UNKNOWN, Ending, RawGame, read_games
+from chess_stamperia.games import DRAW, UNKNOWN, Ending, RawGame, read_games
 
 LICHESS_SUFFIX = ".ndjson"
 CHESSCOM_SUFFIX = ".json"

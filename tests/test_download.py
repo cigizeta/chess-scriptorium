@@ -7,8 +7,8 @@ from urllib.parse import parse_qs, urlsplit
 
 import pytest
 
-from chess_scriptorium.download import DownloadError, download
-from chess_scriptorium.settings import Accounts
+from chess_stamperia.download import DownloadError, download
+from chess_stamperia.settings import Accounts
 
 NOW = datetime(2020, 6, 15, 12, tzinfo=UTC)
 DAY = timedelta(days=1)

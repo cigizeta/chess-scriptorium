@@ -2,8 +2,8 @@ from xml.etree import ElementTree
 
 import chess
 
-from chess_scriptorium.boards import BOARD, draw, mix, shared_files
-from chess_scriptorium.settings import Palette
+from chess_stamperia.boards import BOARD, draw, mix, shared_files
+from chess_stamperia.settings import Palette
 
 
 def mark(board: chess.Board) -> tuple[str | None, int]:

@@ -3,8 +3,8 @@
 from collections.abc import Mapping
 from pathlib import Path
 
-from chess_scriptorium.pages import LIST, Book, cover_file, file_list, make_pages
-from chess_scriptorium.settings import BookSettings, SettingsError
+from chess_stamperia.pages import LIST, Book, cover_file, file_list, make_pages
+from chess_stamperia.settings import BookSettings, SettingsError
 
 
 class SiteError(Exception):

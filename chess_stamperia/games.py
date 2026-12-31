@@ -10,7 +10,7 @@ from typing import NamedTuple, TextIO
 import chess
 import chess.pgn
 
-from chess_scriptorium.keys import START, Key, board_of, key_of
+from chess_stamperia.keys import START, Key, board_of, key_of
 
 DRAW = "1/2-1/2"
 UNKNOWN = "*"
