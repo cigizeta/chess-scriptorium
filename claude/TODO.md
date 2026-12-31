@@ -15,9 +15,8 @@ Next, in this order:
    The developer checks this before publishing. Also to settle then: the exact license of the
    pieces' drawings.
 4. Chess Stamperia in the list of projects on the developer's page: its logo, a printing press,
-   is `docs/logo/logo.svg`, one file for light and dark backgrounds. The entry in
-   `data/webpage-preview/index.html`, which Git ignores, still has the tool's former name and
-   logo: bring it up to date first.
+   is `docs/logo/logo.svg`, one file for light and dark backgrounds. The entry is
+   ready in `data/webpage-preview/index.html`, which Git ignores, if it is still there.
 
 Later: an icon for the browser's tab. It belongs to each book, not to the tool, so it would be a
 setting that says where the icon's file is.
